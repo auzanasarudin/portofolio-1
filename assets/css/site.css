@@ -593,3 +593,6 @@ details.q summary{justify-content:flex-start}details.q summary::after{margin-lef
 .ft-gal{margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
 .ft-gh{margin:0 0 4px}
 .ft-gal .filters{margin-top:14px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}
+.qa dt{font-weight:700;font-size:.85rem;margin-bottom:2px}
+.qa dd{margin:0;font-size:.9rem;opacity:.85}

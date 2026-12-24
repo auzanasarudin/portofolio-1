@@ -131,6 +131,7 @@
         box(T('lbl.approach'), '<ol>' + c.approach.map(function (a) { return '<li>' + esc(tx(a)) + '</li>'; }).join('') + '</ol>') +
         box(T('lbl.status'), '<ul class="sts">' + c.status.map(function (s) { return '<li><span>' + esc(tx(s[0])) + '</span><span class="tagst ' + s[1] + '">' + esc(stLbl[s[1]]) + '</span></li>'; }).join('') + '</ul>') +
         box(T('lbl.arch'), '<div class="pipe">' + c.arch.map(function (a) { return '<span>' + esc(tx(a)) + '</span>'; }).join('') + '</div>', true) +
+        (c.qa ? box(T('lbl.qa'), '<dl class="qa">' + c.qa.map(function (q) { return '<div><dt>' + esc(tx(q[0])) + '</dt><dd>' + esc(tx(q[1])) + '</dd></div>'; }).join('') + '</dl>', true) : '') +
         box(T('lbl.stack'), '<div class="chips">' + c.stack.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>') + box(T('lbl.data'), '<p>' + esc(tx(c.limits)) + '</p>') + '</div></article>';
     }).join('');
     $('#more').innerHTML = D.more.map(function (m) {

@@ -846,13 +846,53 @@
     impact: {
       n: L('Waktu yang kembali', 'Time given back'),
       a: L('Kerja manual jadi menit.', 'Manual work, now minutes.'),
-      note: L('Perkiraan dari pemakaian versi kerja, belum diaudit pihak ketiga. Demo memakai pabrik motor listrik fiktif.', 'Estimates from using the working versions, not third-party audited. Demos use a fictional electric-motorcycle plant.'),
+      note: L('Per kejadian. Perkiraan dari pemakaian versi kerja, belum diaudit pihak ketiga. Rincian 19 pekerjaan ada di Mendalam. Demo memakai pabrik motor listrik fiktif.', 'Estimates from using the working versions, not third-party audited. Demos use a fictional electric-motorcycle plant.'),
       more: L('Lihat cara kerjanya', 'See how it works'),
       list: [
+        { t0: L('1 hari', '1 day'), t1: L('15 menit', '15 min'), what: L('Estimasi cost part baru', 'New-part cost estimate'), kind: L('Engineering', 'Engineering'), to: 'case-bom-engineering', demo: 'demos/bom-engineering/index.html' },
+        { t0: L('1 hari', '1 day'), t1: L('30 menit', '30 min'), what: L('Harga & jadwal untuk nego', 'Price & schedule for a quote'), kind: L('Project', 'Project'), to: 'case-work-system', demo: 'demos/work-system/index.html' },
         { t0: L('1 hari', '1 day'), t1: L('5 menit', '5 min'), what: L('MBOM per model', 'MBOM per model'), kind: L('Engineering', 'Engineering'), to: 'case-bom-engineering', demo: 'demos/bom-engineering/index.html' },
-        { t0: L('2 jam', '2 hours'), t1: L('15 menit', '15 min'), what: L('Bahan rapat robot las', 'Welding-robot meeting pack'), kind: L('Engineering', 'Engineering'), to: 'case-robot-welding', demo: 'demos/robot-welding/index.html' },
-        { t0: L('1 jam', '1 hour'), t1: L('2 menit', '2 min'), what: L('Cari riwayat satu jig', 'Find one jig’s history'), kind: L('Fasilitas', 'Facility'), to: 'case-facility-workshop', demo: 'demos/facility-workshop/index.html' },
-        { t0: L('1 jam', '1 hour'), t1: L('5 menit', '5 min'), what: L('Rekap harian produksi & absensi', 'Daily production & attendance recap'), kind: L('Administrasi', 'Admin'), to: 'case-work-system', demo: 'demos/work-system/index.html' }
+        { t0: L('2 jam', '2 hours'), t1: L('15 menit', '15 min'), what: L('Bahan rapat robot las', 'Welding-robot meeting pack'), kind: L('Produksi', 'Production'), to: 'case-robot-welding', demo: 'demos/robot-welding/index.html' }
+      ]
+    },
+    /* Peta waktu terbuang. b/a = menit per kejadian, f = kejadian per bulan.
+       ok: true = angka dikonfirmasi pemilik; false = perkiraan awal, wajib dicek sebelum dipakai jualan. */
+    waste: {
+      n: L('Peta waktu terbuang', 'Wasted-time map'),
+      a: L('Yang 5 menit itu remeh.', 'The 5-minute wins are small.'), b: L('Ini yang makan hari.', 'These eat days.'),
+      lead: L('Dilihat dari kursi engineering manager dan project manager: pekerjaan yang paling banyak menghabiskan jam orang mahal, berapa kali terjadi sebulan, dan berapa jam yang kembali.', 'From the engineering and project manager’s chair: the work that burns the most expensive hours, how often it happens per month, and how many hours come back.'),
+      head: [L('Pekerjaan', 'Work'), L('Sebelum → sesudah', 'Before → after'), L('Per bulan', 'Per month'), L('Jam kembali / bulan', 'Hours back / month')],
+      est: L('perkiraan', 'estimate'),
+      total: L('jam kembali per bulan, satu tim', 'hours back per month, one team'),
+      note: L('Hitungan: (menit sebelum − menit sesudah) × kejadian per bulan. Angka bertanda “perkiraan” berasal dari pengalaman kerja dan akan diukur ulang di pilot Anda. Jam kembali adalah peluang kapasitas, belum tentu penghematan uang.', 'Calculation: (minutes before − minutes after) × occurrences per month. “Estimate” figures come from work experience and will be re-measured in your pilot. Hours back are capacity, not necessarily cash savings.'),
+      roles: [
+        { r: L('Engineering manager', 'Engineering manager'), items: [
+          { w: L('Estimasi cost part baru (las, cat, machining, consumable, standard time)', 'New-part cost estimate (welding, paint, machining, consumables, standard time)'), b: 480, a: 15, f: 8, ok: false, demo: 'demos/bom-engineering/index.html' },
+          { w: L('MBOM dari EBOM per model', 'MBOM from EBOM per model'), b: 480, a: 5, f: 4, ok: true, demo: 'demos/bom-engineering/index.html' },
+          { w: L('Kejar status perubahan engineering (ECN) ke tiap PIC', 'Chasing engineering-change status with each owner'), b: 30, a: 2, f: 40, ok: false, demo: 'demos/bom-engineering/index.html' },
+          { w: L('Siapkan tabel rapat perubahan mingguan', 'Preparing the weekly change-meeting table'), b: 180, a: 15, f: 4, ok: false, demo: 'demos/bom-engineering/index.html' },
+          { w: L('Cek dampak revisi ke struktur BOM (naik/turun)', 'Checking a revision’s impact up/down the BOM'), b: 120, a: 5, f: 10, ok: false, demo: 'demos/bom-engineering/index.html' },
+          { w: L('Budgeting consumable & picking list bulanan', 'Monthly consumable budget & picking list'), b: 480, a: 30, f: 1, ok: false, demo: 'demos/bom-engineering/index.html' }
+        ] },
+        { r: L('Production / robot', 'Production / robots'), items: [
+          { w: L('Bahan rapat monitoring robot las', 'Welding-robot monitoring meeting pack'), b: 120, a: 15, f: 2, ok: true, demo: 'demos/robot-welding/index.html' },
+          { w: L('Laporan bulanan ke atasan (slide)', 'Monthly report to management (slides)'), b: 480, a: 60, f: 1, ok: false, demo: 'demos/robot-welding/index.html' },
+          { w: L('Stop mendadak karena consumable telat diganti', 'Sudden stops from late consumable changes'), b: 45, a: 10, f: 12, ok: false, demo: 'demos/robot-welding/index.html' },
+          { w: L('Atur antrian crane antar sel', 'Scheduling the crane queue between cells'), b: 20, a: 5, f: 40, ok: false, demo: 'demos/robot-welding/index.html' }
+        ] },
+        { r: L('Facility & workshop', 'Facility & workshop'), items: [
+          { w: L('Cari riwayat satu jig', 'Finding one jig’s history'), b: 60, a: 2, f: 15, ok: true, demo: 'demos/facility-workshop/index.html' },
+          { w: L('Cek jatuh tempo kalibrasi semua alat', 'Checking calibration due dates for all tools'), b: 240, a: 10, f: 1, ok: false, demo: 'demos/facility-workshop/index.html' },
+          { w: L('Approval drawing jig (cetak, keliling tanda tangan)', 'Jig drawing approval (print, walk for signatures)'), b: 240, a: 30, f: 4, ok: false, demo: 'demos/facility-workshop/index.html' }
+        ] },
+        { r: L('Project manager / owner', 'Project manager / owner'), items: [
+          { w: L('Hitung harga & jadwal untuk nego, termasuk percepatan', 'Pricing & scheduling for negotiation, incl. rush'), b: 480, a: 30, f: 6, ok: false, demo: 'demos/work-system/index.html' },
+          { w: L('Tanya progres proyek ke mandor', 'Asking the foreman for project progress'), b: 60, a: 5, f: 22, ok: false, demo: 'demos/work-system/index.html' },
+          { w: L('Rekap harian produksi & absensi', 'Daily production & attendance recap'), b: 60, a: 5, f: 22, ok: true, demo: 'demos/work-system/index.html' },
+          { w: L('Bahan meeting mingguan direktur', 'Director’s weekly meeting pack'), b: 180, a: 20, f: 4, ok: false, demo: 'demos/work-system/index.html' },
+          { w: L('Buat PO dari cek stok minimum', 'Raising POs from minimum-stock checks'), b: 120, a: 10, f: 4, ok: false, demo: 'demos/laboru-erp/index.html' },
+          { w: L('Persiapan audit ISO 9001 / 45001', 'ISO 9001 / 45001 audit preparation'), b: 4800, a: 1440, f: 0.17, ok: false, demo: 'demos/iso-ready/index.html' }
+        ] }
       ]
     },
     wa: L('Halo Auzan, saya lihat portofolio Anda. Saya ingin cek proses gratis untuk: ', 'Hi Auzan, I saw your portfolio. I’d like a free process check for: ')

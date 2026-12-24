@@ -563,3 +563,13 @@ details.q summary{justify-content:flex-start}details.q summary::after{margin-lef
 :root[data-mode="overview"] .fold-body[hidden]{display:block!important}
 :root[data-mode="overview"] .fold-btn{display:none}
 :root[data-mode="overview"] .case>.detail[hidden]{display:none!important}
+.ws-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.ws-r{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:14px 16px;display:grid;gap:2px}
+.ws-r b{font-family:var(--f-display);font-size:clamp(40px,4vw,56px);line-height:1;color:var(--arc)}
+.ws-r span{color:var(--fg-2);font-size:.92em}
+.ws-h{margin:30px 0 12px}.ws-h:first-child{margin-top:0}
+.ws-a{color:var(--ok)}
+#wsTables .t td small{margin-top:4px}
+.wk-total{margin-top:18px;font-size:1.05em}.wk-total b{font-family:var(--f-display);font-size:1.8em;color:var(--arc);vertical-align:-.1em}
+.wk-total .tlink{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;margin-left:6px}
+@media (max-width:1050px){.ws-roles{grid-template-columns:repeat(2,minmax(0,1fr))}}

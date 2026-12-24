@@ -250,7 +250,23 @@
     document.querySelectorAll('.case > .detail').forEach(function (d) { var wrap = d.parentNode.querySelector(':scope > .fold-btn'); mk(d.parentNode, d, ' case-fold'); });
   }
   function unfoldTo(el) { var b = el && el.closest('.fold-body, .detail'); if (b && b.hidden) { var btn = b.nextElementSibling; if (btn && btn.classList.contains('fold-btn')) btn.click(); } var s = el && el.closest('section.fold'); if (s && el === s) { var f = s.querySelector('.fold-body'); if (f && f.hidden) f.nextElementSibling.click(); } }
-  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
+
+  function rWaste() {
+    var W = D.mvv && D.mvv.waste; if (!W || !$('#wsTables')) return;
+    var fmt = function (m) { var id = lang === 'id'; if (m >= 1440 && m % 480 === 0 && m >= 2400) return (m / 480) + (id ? ' hari kerja' : ' workdays'); if (m >= 480 && m % 480 === 0) return (m / 480) + (id ? ' hari' : (m === 480 ? ' day' : ' days')); if (m >= 60 && m % 60 === 0) return (m / 60) + (id ? ' jam' : (m === 60 ? ' hour' : ' hours')); return m + (id ? ' menit' : ' min'); };
+    var hrs = function (x) { return (x.b - x.a) * x.f / 60; }, n1 = function (v) { return Math.round(v).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US'); };
+    var freq = function (f) { return f < 1 ? (lang === 'id' ? '2× setahun' : '2× a year') : f + '×'; };
+    var tot = 0, roles = W.roles.map(function (r) { var h = r.items.reduce(function (a, x) { return a + hrs(x); }, 0); tot += h; return [r, h]; });
+    set('wasteN', '00 · ' + tx(W.n)); set('wasteA', tx(W.a)); set('wasteB', tx(W.b)); set('wasteLead', tx(W.lead)); set('wsNote', tx(W.note));
+    $('#wsRoles').innerHTML = roles.map(function (x) { return '<div class="ws-r"><b>±' + n1(x[1]) + '</b><span>' + (lang === 'id' ? 'jam/bulan · ' : 'h/month · ') + esc(tx(x[0].r)) + '</span></div>'; }).join('');
+    $('#wsTables').innerHTML = roles.map(function (x) {
+      var r = x[0], items = r.items.slice().sort(function (p, q) { return hrs(q) - hrs(p); });
+      return '<h3 class="h3 ws-h">' + esc(tx(r.r)) + '</h3><div class="tw"><table class="t"><thead><tr>' + W.head.map(function (h) { return '<th>' + esc(tx(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        items.map(function (i) { return '<tr><td><b>' + esc(tx(i.w)) + '</b>' + (i.ok ? '' : ' <span class="lvn l1">' + esc(tx(W.est)) + '</span>') + '<small><a class="tlink" href="' + i.demo + '">' + esc(T('btn.demo')) + AR + '</a></small></td><td class="n">' + esc(fmt(i.b)) + ' → <b class="ws-a">' + esc(fmt(i.a)) + '</b></td><td class="n">' + freq(i.f) + '</td><td class="r"><b>' + n1(hrs(i)) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+    }).join('');
+    var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat 19 pekerjaannya' : 'See all 19 tasks') + AR + '</button>';
+  }
+  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
 
   /* ---------------- lightbox ---------------- */
   function openLb(i) {

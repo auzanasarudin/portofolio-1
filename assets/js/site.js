@@ -215,7 +215,7 @@
     var Ld = M.ladder;
     $('#ladSteps').innerHTML = Ld.steps.map(function (x) { return '<li><span class="pill">' + esc(tx(x.t)) + '</span><b>' + esc(tx(x.h)) + '</b><span>' + esc(tx(x.d)) + '</span></li>'; }).join('');
     $('#ladTerms').innerHTML = Ld.terms.map(function (x) { return '<li>' + esc(tx(x)) + '</li>'; }).join('');
-    var w = $('#ladWa'); w.href = waLink(''); w.innerHTML = esc(lang === 'id' ? 'Cek proses gratis via WhatsApp' : 'Free process check on WhatsApp') + AR; set('ladPrice', T('btn.prices'));
+    var w = $('#ladWa'); w.href = waLink(''); w.innerHTML = esc(lang === 'id' ? 'Diskusi awal gratis via WhatsApp' : 'Free first call on WhatsApp') + AR; set('ladPrice', T('btn.prices'));
     $('#objList').innerHTML = M.objections.list.map(function (q, i) { return '<details class="q"><summary><span class="mv-i">' + ('0' + (i + 1)).slice(-2) + '</span>' + esc(tx(q[0])) + '</summary><p>' + esc(tx(q[1])) + '</p></details>'; }).join('');
     $('#afSteps').innerHTML = M.after.steps.map(function (x) { return '<li><b>' + esc(tx(x[0])) + '</b><span>' + esc(tx(x[1])) + '</span></li>'; }).join('');
     set('afQuote', tx(M.after.quote));
@@ -264,7 +264,7 @@
       return '<h3 class="h3 ws-h">' + esc(tx(r.r)) + '</h3><div class="tw"><table class="t"><thead><tr>' + W.head.map(function (h) { return '<th>' + esc(tx(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         items.map(function (i) { return '<tr><td><b>' + esc(tx(i.w)) + '</b>' + (i.ok ? '' : ' <span class="lvn l1">' + esc(tx(W.est)) + '</span>') + '<small><a class="tlink" href="' + i.demo + '">' + esc(T('btn.demo')) + AR + '</a></small></td><td class="n">' + esc(fmt(i.b)) + ' → <b class="ws-a">' + esc(fmt(i.a)) + '</b></td><td class="n">' + freq(i.f) + '</td><td class="r"><b>' + n1(hrs(i)) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
     }).join('');
-    var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat 19 pekerjaannya' : 'See all 19 tasks') + AR + '</button>';
+    var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat cara hitung & 19 pekerjaannya' : 'See the method & all 19 tasks') + AR + '</button>';
   }
 
   var ftG = 'all';

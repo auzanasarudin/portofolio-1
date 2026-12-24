@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--fg2);fon
   document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; cur = b.getAttribute('data-k'); history.replaceState(null, '', '#' + cur); render(); });
   window.addEventListener('hashchange', function () { cur = location.hash.slice(1); render(); });
   ['hdrWa', 'ctaWa'].forEach(function (id) { document.getElementById(id).href = wa(''); });
-  document.getElementById('ctaMail').href = 'mailto:' + D.person.email + '?subject=' + encodeURIComponent('Cek proses gratis');
+  document.getElementById('ctaMail').href = 'mailto:' + D.person.email + '?subject=' + encodeURIComponent('Diskusi awal gratis 20 menit');
   if (cur === 'teknis') cur = '';
   render();
 })();

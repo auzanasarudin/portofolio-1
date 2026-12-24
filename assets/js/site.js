@@ -29,7 +29,7 @@
     document.title = lang === 'id' ? 'Auzan Asarudin — Production Engineer · Data & Otomasi Manufaktur' : 'Auzan Asarudin — Production Engineer · Manufacturing Data & Automation';
     var nav = mode === 'deep'
       ? [['penawaran', lang === 'id' ? 'Solusi' : 'Solutions'], ['tangga', lang === 'id' ? 'Cara beli' : 'How to buy'], ['bukti', lang === 'id' ? 'Bukti' : 'Proof'], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['kenapa-tidak', lang === 'id' ? 'Keberatan' : 'Objections'], ['kontak', T('nav.kontak')]]
-      : [['karya', T('nav.karya')], ['fitur', lang === 'id' ? 'Fitur' : 'Features'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
+      : [['fitur', lang === 'id' ? 'Karya & fitur' : 'Work & features'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
     $('#nav').innerHTML = nav.map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');
     document.querySelectorAll('#modeSeg [data-mode-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode-btn') === mode)); });
     $('#modeSeg').setAttribute('aria-label', T('mode.label'));
@@ -61,7 +61,7 @@
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) reelT = setTimeout(function () { showReel(reelI + 1); }, 4200);
   }
   function rGallery() {
-    set('s1n', V.s1.n); set('s1a', tx(V.s1.a)); set('s1b', tx(V.s1.b)); set('s1lead', tx(V.s1.lead));
+    set('s1a', lang === 'id' ? 'Semua cuplikan' : 'All screenshots'); set('s1lead', lang === 'id' ? 'Klik untuk memperbesar.' : 'Click to enlarge.');
     $('#filters').innerHTML = V.filters.map(function (f) { return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (gFilter === f[0]) + '">' + esc(tx(f[1])) + '</button>'; }).join('');
     $('#gal').innerHTML = D.gallery.map(function (g, i) {
       var tag = g.t === 'laboru' ? 'LABORU' : g.t === 'sistem' ? 'Demo' : (g.c ? tx(caseById(g.c).name) : '');

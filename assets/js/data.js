@@ -859,7 +859,7 @@
     feats: {
       n: L('Fitur yang memotong waktu', 'Features that cut time'),
       a: L('Lihat layarnya.', 'See the screens.'), b: L('Bukan janji.', 'Not promises.'),
-      lead: L('Tangkapan layar asli dari demo, dengan data pabrik motor listrik fiktif. Setiap fitur menjawab satu pekerjaan yang biasanya makan jam.', 'Real screenshots from the demos, with a fictional electric-motorcycle plant. Each feature answers one job that usually eats hours.'),
+      lead: L('Tangkapan layar asli dari alat yang saya bangun. Setiap fitur menjawab satu pekerjaan yang biasanya makan jam. Semua demo saya bangun ulang dari nol di luar jam kerja, memakai pabrik motor listrik fiktif: tidak ada data, kode, drawing, atau proses dari pemberi kerja mana pun.', 'Real screenshots of tools I built. Each feature answers one job that usually eats hours. Every demo was rebuilt from scratch outside work hours, using a fictional electric-motorcycle plant: no data, code, drawings or processes from any employer.'),
       all: L('Semua', 'All'), more: L('Lihat 18 fitur', 'See all 18 features'), open: L('Coba di demo', 'Try in the demo'),
       pain: L('Dulu', 'Before'), does: L('Sekarang', 'Now'),
       note: L('Waktu adalah perkiraan per kejadian dari pengalaman kerja, akan diukur ulang di pilot Anda.', 'Times are per-occurrence estimates from work experience, re-measured in your pilot.'),

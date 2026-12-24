@@ -29,7 +29,7 @@
     document.title = lang === 'id' ? 'Auzan Asarudin — Production Engineer · Data & Otomasi Manufaktur' : 'Auzan Asarudin — Production Engineer · Manufacturing Data & Automation';
     var nav = mode === 'deep'
       ? [['penawaran', lang === 'id' ? 'Solusi' : 'Solutions'], ['tangga', lang === 'id' ? 'Cara beli' : 'How to buy'], ['bukti', lang === 'id' ? 'Bukti' : 'Proof'], ['studi', lang === 'id' ? 'Studi kasus' : 'Cases'], ['kenapa-tidak', lang === 'id' ? 'Keberatan' : 'Objections'], ['kontak', T('nav.kontak')]]
-      : [['karya', T('nav.karya')], ['lab', lang === 'id' ? '3D & prediktif' : '3D & predictive'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
+      : [['karya', T('nav.karya')], ['fitur', lang === 'id' ? 'Fitur' : 'Features'], ['tentang', T('nav.tentang')], ['pengakuan', lang === 'id' ? 'Pencapaian' : 'Achievements'], ['kontak', T('nav.kontak')]];
     $('#nav').innerHTML = nav.map(function (n) { return '<a href="#' + n[0] + '">' + esc(n[1]) + '</a>'; }).join('');
     document.querySelectorAll('#modeSeg [data-mode-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode-btn') === mode)); });
     $('#modeSeg').setAttribute('aria-label', T('mode.label'));
@@ -266,7 +266,21 @@
     }).join('');
     var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat 19 pekerjaannya' : 'See all 19 tasks') + AR + '</button>';
   }
-  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
+
+  var ftG = 'all';
+  function rFeats() {
+    var F = D.mvv && D.mvv.feats; if (!F || !$('#ftGrid')) return;
+    set('ftN', tx(F.n)); set('ftA', tx(F.a)); set('ftB', tx(F.b)); set('ftLead', tx(F.lead)); set('ftNote', tx(F.note));
+    var deep = mode === 'deep', gn = {}; F.groups.forEach(function (g) { gn[g.k] = tx(g.n); });
+    $('#ftF').innerHTML = [['all', tx(F.all)]].concat(F.groups.map(function (g) { return [g.k, tx(g.n)]; })).map(function (g) { return '<button type="button" data-ftg="' + g[0] + '" aria-pressed="' + (ftG === g[0]) + '">' + esc(g[1]) + '</button>'; }).join('');
+    var list = deep ? F.list.filter(function (x) { return ftG === 'all' || x.g === ftG; }) : F.ov.map(function (id) { return F.list.filter(function (x) { return x.id === id; })[0]; });
+    $('#ftGrid').innerHTML = list.map(function (x) {
+      return '<article class="ft"><a class="ft-img" href="' + x.demo + '"><img loading="lazy" src="assets/img/fitur/' + x.img + '.webp" alt="' + esc(tx(x.n)) + '" width="1200" height="750"></a><div class="ft-b"><p class="wk-kind">' + esc(gn[x.g]) + '</p>' +
+        '<p class="wk-t"><s>' + esc(tx(x.t0)) + '</s><span aria-hidden="true">→</span><b>' + esc(tx(x.t1)) + '</b></p><h3 class="ft-n">' + esc(tx(x.n)) + '</h3>' +
+        (deep ? '<p class="ft-p"><span>' + esc(tx(F.pain)) + '</span>' + esc(tx(x.pain)) + '</p><p class="ft-p ok"><span>' + esc(tx(F.does)) + '</span>' + esc(tx(x.does)) + '</p><a class="tlink" href="' + x.demo + '">' + esc(tx(F.open)) + AR + '</a>' : '') + '</div></article>';
+    }).join('') + (deep ? '' : '<p class="ft-more"><button type="button" class="btn" data-mode-btn="deep" data-anchor="fitur">' + esc(tx(F.more)) + AR + '</button></p>');
+  }
+  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); rFeats(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
 
   /* ---------------- lightbox ---------------- */
   function openLb(i) {
@@ -287,7 +301,7 @@
   function setMode(m, anchor) {
     if (m !== 'deep' && m !== 'overview') return;
     var apply = function () {
-      mode = m; root.setAttribute('data-mode', m); gAll = false; rChrome(); rGallery(); setHash(); reveal();
+      mode = m; root.setAttribute('data-mode', m); gAll = false; rChrome(); rGallery(); rFeats(); setHash(); reveal();
       var el = anchor && document.getElementById(anchor);
       if (el) unfoldTo(el);
       if (el && el.offsetParent !== null) el.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -315,13 +329,14 @@
     var t = e.target; if (!t.closest) return;
     var b = t.closest('[data-lang]'); if (b) return setLang(b.getAttribute('data-lang'));
     b = t.closest('[data-lb]'); if (b) { var k = b.getAttribute('data-lb'); if (k === 'close') closeLb(); if (k === 'prev') { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLb(); } if (k === 'next') { lbIdx = (lbIdx + 1) % lbList.length; showLb(); } }
+    b = t.closest('[data-ftg]'); if (b) { ftG = b.getAttribute('data-ftg'); rFeats(); return; }
     b = t.closest('[data-mode-btn]'); if (b) return setMode(b.getAttribute('data-mode-btn'), b.getAttribute('data-anchor'));
     b = t.closest('[data-go-deep]'); if (b) return setMode('deep', b.getAttribute('data-go-deep'));
     b = t.closest('[data-filter]'); if (b) { gFilter = b.getAttribute('data-filter'); document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); document.querySelectorAll('#gal .tile').forEach(function (x) { var i = +x.getAttribute('data-g'); x.hidden = tileHidden(D.gallery[i], i); x.classList.add('in'); }); syncMore(); return; }
     if (t.id === 'galMore') { gAll = true; document.querySelectorAll('#gal .tile').forEach(function (x) { x.hidden = false; x.classList.add('in'); }); syncMore(); return; }
     b = t.closest('[data-seg]'); if (b) { seg = b.getAttribute('data-seg'); rSell(); return; }
     b = t.closest('[data-copyseg]'); if (b) { var u = segLink(b.getAttribute('data-copyseg')); return copy(u, function (ok) { b.textContent = ok ? tx(V.sell.copied) : u; }); }
-    b = t.closest('[data-lab3d]'); if (b) { var lab = $('#lab'); if (lab) lab.scrollIntoView({ block: 'start' }); return; }
+    b = t.closest('[data-lab3d]'); if (b) { var lab = $('#fitur'); if (lab) lab.scrollIntoView({ block: 'start' }); return; }
     b = t.closest('[data-g]'); if (b) return openLb(+b.getAttribute('data-g'));
     b = t.closest('[data-reel]'); if (b) return showReel(+b.getAttribute('data-reel'));
     b = t.closest('[data-brief]'); if (b) prefill(b.getAttribute('data-brief'), b.getAttribute('data-note'));

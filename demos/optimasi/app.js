@@ -6,7 +6,7 @@
   var AREAS = ['Gudang bahan', 'Area potong', 'Area pengelasan', 'Area finishing', 'Kantor & admin'];
   var S5 = [['Seiri', 'Ringkas: barang tidak perlu dikeluarkan'], ['Seiton', 'Rapi: semua punya tempat dan label'], ['Seiso', 'Resik: area dan mesin bersih'], ['Seiketsu', 'Rawat: standar tertulis dan visual'], ['Shitsuke', 'Rajin: kebiasaan dicek rutin']];
   var MONTHS = ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'];
-  var TYPES = { proses: ['Process reduction', 'var(--accent)'], biaya: ['Cost reduction', 'var(--ok)'], energi: ['Hemat energi', 'var(--hl)'] };
+  var TYPES = { proses: ['Kurangi langkah kerja', 'var(--accent)'], biaya: ['Turunkan biaya', 'var(--ok)'], energi: ['Hemat energi', 'var(--hl)'] };
   function seed() {
     var r = M.rng(5), five = {};
     AREAS.forEach(function (a) { five[a] = S5.map(function () { return 1 + Math.floor(r() * 4); }); });

@@ -55,7 +55,7 @@
       a: L('Saya Labo, maskot LABORU. Saya bukan AI sungguhan: saya mencocokkan pertanyaan Anda dengan isi situs ini. Kalau saya tidak tahu, pertanyaannya bisa langsung dikirim ke Auzan.', 'I’m Labo, the LABORU mascot. I’m not a real AI: I match your question to what’s on this site. If I don’t know, you can send the question straight to Auzan.'), o: [['go:laboru', L('Tentang LABORU', 'About LABORU')]] },
     { id: 'who', k: 'siapa|who|auzan|tentang|about|profil|profile|perkenalan|kenalan|introduce|ceritakan|background|latar',
       a: function () { return tx(D.v2.line) + '\n' + tx(D.v2.s3.text); }, o: [['go:tentang', L('Baca ringkasnya', 'Read the summary')], ['deep:pendidikan', L('Pendidikan', 'Education')], ['deep:riwayat', L('Riwayat kerja', 'Work history')]] },
-    { id: 'now', k: 'sekarang|kerja dimana|kerja di mana|where work|current job|perusahaan|employer|hitachi|excavator|alat berat|heavy equipment|production engineer|jabatan|posisi',
+    { id: 'now', k: 'sekarang|kerja dimana|kerja di mana|where work|current job|perusahaan|employer|hitachi|alat berat|heavy equipment|production engineer|jabatan|posisi',
       a: function () { var t = D.timeline[0]; return tx(t.what) + ' · ' + D.person.employerName + ' (' + t.y + ')\n' + tx(t.text); }, o: [['deep:riwayat', L('Riwayat lengkap', 'Full history')]] },
     { id: 'exp', k: 'pengalaman|experience|riwayat|history|kerja|karier|career|magang|intern|pkl|ojt|pernah kerja|worked|cv',
       a: history, o: [['deep:riwayat', L('Lihat dengan detail', 'See the detail')], ['url:linkedin', L('LinkedIn', 'LinkedIn')]] },

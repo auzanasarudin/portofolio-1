@@ -38,6 +38,7 @@ h3{font-size:22px;margin-bottom:10px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .lvn{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--sf2);color:var(--fg2)}
 .lvn.l2{background:rgba(143,191,230,.14);color:var(--info)}.lvn.l3{background:rgba(242,197,61,.14);color:var(--warn)}.lvn.l4,.lvn.l5{background:rgba(127,211,160,.14);color:var(--mint)}
+.bigt{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(28px,3.4vw,40px);color:var(--mint);margin:10px 0 0;line-height:1}.bigt:empty{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .card{border:1px solid var(--rule);background:var(--sf);border-radius:14px;padding:18px 20px;min-width:0}
@@ -58,7 +59,8 @@ th{text-align:left;font-family:var(--f-mono);font-weight:500;font-size:10.5px;le
 td{padding:9px 10px;border-bottom:1px solid rgba(242,241,234,.07);vertical-align:top;color:var(--fg2)}td:first-child{color:var(--fg);font-weight:600}
 tr:last-child td{border-bottom:0}
 .tw{overflow-x:auto}
-.pend{font-family:var(--f-mono);font-size:11px;color:var(--warn)}
+.pend{font-family:var(--f-mono);font-size:11px;color:var(--warn)}.got{color:var(--mint)!important;white-space:nowrap}
+details.card summary{list-style:none;cursor:pointer;position:relative;padding-right:34px}details.card summary::-webkit-details-marker{display:none}details.card summary::after{content:"+";position:absolute;right:0;top:6px;font-family:var(--f-mono);color:var(--arc);font-size:20px}details.card[open] summary::after{content:"–"}details.card:not([open]) h3{margin-bottom:0}details.card.fold{grid-column:1/-1}
 .story{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .story li{border-top:2px solid var(--arc);padding-top:10px}.story b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:19px;line-height:1.05;margin-bottom:6px}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
@@ -97,12 +99,13 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--fg2);fon
   var lv = function (n, t) { return '<span class="lvn l' + n + '">L' + n + ' · ' + esc(E[n - 1].h.id) + (t ? ' — ' + esc(t) : '') + '</span>'; };
   var ticks = function (a) { return '<ul class="ticks">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
   var flow = function (a, cls) { return '<div class="flow ' + (cls || '') + '">' + a.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'; };
-  var card = function (no, h, body, wide, id) { return '<article class="card' + (wide ? ' wide' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><p class="no">' + no + '</p><h3>' + esc(h) + '</h3>' + body + '</article>'; };
+  var OPEN = ['01', '02', '03', '07'];
+  var card = function (no, h, body, wide, id) { var o = OPEN.indexOf(no.slice(0, 2)) >= 0, tag = o ? 'article' : 'details'; return '<' + tag + ' class="card' + (wide ? ' wide' : '') + (o ? '' : ' fold') + '"' + (id ? ' id="' + id + '"' : '') + '>' + (o ? '<p class="no">' + no + '</p><h3>' + esc(h) + '</h3>' : '<summary><p class="no">' + no + '</p><h3>' + esc(h) + '</h3></summary>') + body + '</' + tag + '>'; };
   var table = function (head, rows) { return '<div class="tw"><table><thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; };
   function render() {
     var it = P.items.filter(function (x) { return x.k === cur; })[0] || P.items[0]; cur = it.k;
     document.getElementById('tabs').innerHTML = P.items.map(function (x, i) { return '<button class="tab" role="tab" data-k="' + x.k + '" aria-selected="' + (x.k === cur) + '"><small>0' + (i + 1) + '</small>' + esc(x.name) + '</button>'; }).join('');
-    var h = '<div class="top"><div><p class="eyebrow">' + esc(it.tag) + '</p><h2>' + esc(it.name) + '</h2><p class="lead">' + esc(it.exec[1]) + '</p><div class="badges">' + lv(it.pub, 'demo publik') + lv(it.work[0], it.work[1]) + '</div><p class="note">Asal: ' + esc(it.origin) + '</p><div class="acts"><a class="btn pri" href="' + it.demo + '">Coba demo →</a><a class="btn" href="' + wa(it.name) + '" target="_blank" rel="noopener">Tanya soal ini</a></div></div><a href="' + it.demo + '"><img src="' + it.img + '" width="800" height="520" alt="Cuplikan demo ' + esc(it.name) + ' (data sintetis)"></a></div>';
+    var h = '<div class="top"><div><p class="eyebrow">' + esc(it.tag) + '</p><h2>' + esc(it.name) + '</h2><p class="lead">' + esc(it.exec[1]) + '</p><p class="bigt">' + esc(it.time || '') + '</p><div class="badges">' + lv(it.pub, 'demo publik') + lv(it.work[0], it.work[1]) + '</div><p class="note">Asal: ' + esc(it.origin) + '</p><div class="acts"><a class="btn pri" href="' + it.demo + '">Coba demo →</a><a class="btn" href="' + wa(it.name) + '" target="_blank" rel="noopener">Tanya soal ini</a></div></div><a href="' + it.demo + '"><img src="' + it.img + '" width="800" height="520" alt="Cuplikan demo ' + esc(it.name) + ' (data sintetis)"></a></div>';
     h += '<div class="grid">';
     h += card('01 · Ringkasan eksekutif', 'Untuk siapa & dampak apa', '<ul class="kv"><li><b>Untuk</b><span>' + esc(it.exec[0]) + '</span></li><li><b>Masalah</b><span>' + esc(it.exec[1]) + '</span></li><li><b>Dampak yang dituju</b><span>' + esc(it.exec[2]) + '</span></li></ul>');
     h += card('02 · Masalah yang ada', 'Yang terjadi sekarang', ticks(it.problems) + '<p class="note">' + esc(it.risk) + '</p>');
@@ -110,7 +113,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--fg2);fon
     h += card('04 · Arsitektur', 'Bagaimana sistem bekerja', flow(it.arch), true);
     h += card('05 · Demonstrasi', 'Coba sendiri', '<p>Demo interaktif berjalan di browser dengan data sintetis pabrik fiktif. Di cek proses, kita coba dengan contoh data Anda.</p><div class="acts"><a class="btn pri" href="' + it.demo + '">Buka demo →</a></div>');
     h += card('06 · Rincian fungsi', 'Fitur, pengguna, manfaat', table(['Fitur', 'Pengguna', 'Manfaat'], it.features.map(function (f) { return f.map(esc); })));
-    h += card('07 · Dampak bisnis terukur', 'Yang akan diukur', table(['Indikator', 'Cara ukur', 'Hasil'], it.metrics.map(function (m) { return [esc(m[0]), esc(m[1]), '<span class="pend">diukur saat pilot</span>']; })) + '<p class="note">Rumus: hemat waktu = (T sebelum − T sesudah) ÷ T sebelum × 100%. Penghematan nyata, biaya terhindar, dan peluang kapasitas dilaporkan terpisah.</p>', true);
+    h += card('07 · Dampak bisnis terukur', 'Yang akan diukur', table(['Indikator', 'Cara ukur', 'Hasil'], it.metrics.map(function (m) { return [esc(m[0]), esc(m[1]), (m[2] ? '<b class="got">' + esc(m[2]) + '</b>' : '<span class="pend">diukur saat pilot</span>')]; })) + '<p class="note">Angka waktu: perkiraan dari pemakaian versi kerja, belum diaudit pihak ketiga. Rumus: hemat waktu = (T sebelum − T sesudah) ÷ T sebelum × 100%. Penghematan nyata, biaya terhindar, dan peluang kapasitas dilaporkan terpisah.</p>', true);
     h += card('08 · Spesifikasi teknis', 'Untuk IT', '<ul class="kv">' + it.tech.map(function (t) { return '<li><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>', false, 'teknis');
     h += card('10 · Batasan & kontrol risiko', 'Jujur soal minusnya', table(['Batasan', 'Countermeasure'], it.limits.map(function (l) { return l.map(esc); })));
     h += card('09 · Rencana implementasi', 'Bertahap, bisa dihentikan', '<ol class="steps">' + P.impl.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>', true);

@@ -541,3 +541,25 @@ details.q summary{justify-content:flex-start}details.q summary::after{margin-lef
 @media (max-width:620px){.path.six,.path.five,#personaList,.mv-kinds,.ks-steps.six{grid-template-columns:minmax(0,1fr)}}
 .path .tlink{white-space:nowrap}
 .nav a{white-space:nowrap}
+
+/* ---------- waktu yang kembali + lipatan ---------- */
+.waktu .sh{margin-bottom:22px}
+.wk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wk{border:1px solid var(--rule);background:var(--surface);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.wk-kind{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--arc)}
+.wk-t{font-family:var(--f-display);text-transform:uppercase;line-height:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.wk-t s{font-size:clamp(20px,2vw,26px);color:var(--fg-2);text-decoration-thickness:2px}
+.wk-t span{color:var(--arc);font-size:20px}
+.wk-t b{font-size:clamp(40px,4.4vw,58px);font-weight:700}
+.wk-what{font-weight:650}
+.wk .tlink{margin-top:auto;align-self:flex-start;background:none;border:0;padding:6px 0 0;font:inherit;color:inherit;cursor:pointer}
+.hl-imp{display:inline-block;align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);margin:2px 0 6px}
+.fold-btn{margin-top:4px}
+.fold-body[hidden]+.fold-btn{margin-top:-14px}
+.case>.fold-btn{grid-column:1/-1;justify-self:start}
+@media (max-width:1050px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
+/* Ringkas tidak dilipat: lipatan hanya untuk Mendalam */
+:root[data-mode="overview"] .fold-body[hidden]{display:block!important}
+:root[data-mode="overview"] .fold-btn{display:none}
+:root[data-mode="overview"] .case>.detail[hidden]{display:none!important}

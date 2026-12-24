@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auzan Asarudin — Production Engineer · Data &amp; Otomasi Manufaktur</title>
-<meta name="description" content="Portofolio Auzan Asarudin, production engineer di manufaktur alat berat. Engineering, manajemen, dan otomasi: BOM, estimasi biaya, dashboard robot las, 5S, ISO, dan game pixel LABORU.">
+<meta name="description" content="Portofolio Auzan Asarudin, production engineer yang membangun sistem data untuk pabrik dan workshop. Engineering, manajemen, dan otomasi: BOM, estimasi biaya, dashboard robot las, 5S, ISO, dan game pixel LABORU.">
 <meta name="author" content="Auzan Asarudin">
 <link rel="canonical" href="https://auzanasarudin.github.io/portofolio-1/">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Auzan Asarudin","jobTitle":"Production Engineer","description":"Production engineer in heavy-equipment manufacturing who builds BOM, costing, analytics and automation tools for factories.","url":"https://auzanasarudin.github.io/portofolio-1/","address":{"@type":"PostalAddress","addressLocality":"Bekasi","addressCountry":"ID"},"sameAs":["https://id.linkedin.com/in/auzan-asarudin-261585411"],"knowsAbout":["Bill of materials","Manufacturing cost estimation","Overall equipment effectiveness","Robotic welding","Predictive maintenance","Workflow automation"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Negeri Surabaya"}}
+{"@context":"https://schema.org","@type":"Person","name":"Auzan Asarudin","jobTitle":"Production Engineer","description":"Production engineer who builds BOM, costing, analytics and automation tools for factories.","url":"https://auzanasarudin.github.io/portofolio-1/","address":{"@type":"PostalAddress","addressLocality":"Bekasi","addressCountry":"ID"},"sameAs":["https://id.linkedin.com/in/auzan-asarudin-261585411"],"knowsAbout":["Bill of materials","Manufacturing cost estimation","Overall equipment effectiveness","Robotic welding","Predictive maintenance","Workflow automation"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Negeri Surabaya"}}
 </script>
 </head>
 <body>
@@ -76,6 +76,14 @@
 
   <!-- ============ 01 KARYA (gallery) ============ -->
   <!-- ============ JUALAN (Mendalam) ============ -->
+  <section id="waktu" class="sec waktu">
+    <div class="wrap">
+      <div class="sh"><p class="num" id="wkN"></p><h2 class="stack"><span id="wkA"></span></h2></div>
+      <div class="wk-grid" id="wkGrid"></div>
+      <p class="note" id="wkNote"></p>
+    </div>
+  </section>
+
   <div class="only-deep deep-band" id="mvvTop">
     <section id="nilai" class="sec mvv">
       <div class="wrap">
@@ -84,7 +92,7 @@
         <p class="mv-out" id="chainOut"></p>
       </div>
     </section>
-    <section id="untuk-siapa" class="sec mvv">
+    <section id="untuk-siapa" class="sec mvv fold">
       <div class="wrap">
         <div class="sh"><p class="num" id="untuk-siapaN"></p><h2 class="stack"><span id="untuk-siapaA"></span><em id="untuk-siapaB"></em></h2><p class="lead" id="untuk-siapaLead"></p></div>
         <div class="probs" id="personaList"></div>
@@ -104,14 +112,14 @@
   </div>
 
   <!-- ============ LAB 3D ============ -->
-  <section id="lab" class="sec">
+  <section id="lab" class="sec fold">
     <div class="wrap">
       <div class="sh"><p class="num" id="labN"></p><h2 class="stack"><span id="labA"></span><em id="labB"></em></h2><p class="lead" id="labLead"></p></div>
       <div class="hl-grid" id="hlGrid"></div>
     </div>
   </section>
 
-  <section id="karya" class="sec">
+  <section id="karya" class="sec fold">
     <div class="wrap">
       <div class="sh"><p class="num" id="s1n"></p><h2><span id="s1a"></span> <em id="s1b"></em></h2><p class="lead" id="s1lead"></p></div>
       <div class="filters" id="filters" role="toolbar" aria-label="Filter karya"></div>
@@ -122,7 +130,7 @@
 
   <!-- ============ DEEP: kapabilitas, metode, masalah, studi kasus, riset ============ -->
   <div class="only-deep deep-band">
-    <section id="kerjasama" class="sec">
+    <section id="kerjasama" class="sec" hidden>
       <div class="wrap">
         <div class="sh"><h2 class="stack"><span id="ksA"></span><em id="ksB"></em></h2><p class="lead" id="ksLead"></p></div>
         <ol class="ks-steps" id="ksSteps"></ol>
@@ -139,7 +147,7 @@
       </div>
     </section>
     <div class="wrap"><p class="num" id="deepIntro"></p></div>
-    <section id="kapabilitas" class="sec">
+    <section id="kapabilitas" class="sec fold">
       <div class="wrap">
         <div class="sh"><h2 data-t="sec.caps">Daftar kapabilitas</h2><p class="lead" data-t="sec.capsLead"></p></div>
         <div class="tw"><table class="t" id="caps"></table></div>
@@ -147,7 +155,7 @@
         <ol class="path" id="path"></ol>
       </div>
     </section>
-    <section id="masalah" class="sec">
+    <section id="masalah" class="sec" hidden>
       <div class="wrap">
         <div class="sh"><h2 data-t="sec.problems">Masalah yang saya bereskan</h2><p class="lead" data-t="sec.problemsLead"></p></div>
         <div class="probs" id="probs"></div>
@@ -161,7 +169,7 @@
         <div class="more" id="more"></div>
       </div>
     </section>
-    <section id="bukti" class="sec mvv">
+    <section id="bukti" class="sec mvv fold">
       <div class="wrap">
         <div class="sh"><p class="num" id="buktiN"></p><h2 class="stack"><span id="buktiA"></span><em id="buktiB"></em></h2><p class="lead" id="buktiLead"></p></div>
         <ol class="path five" id="evLevels"></ol>
@@ -170,7 +178,7 @@
         <div class="acts" style="margin-top:18px"><a class="btn pri" href="bukti/" id="evCta"></a></div>
       </div>
     </section>
-    <section id="ukur" class="sec mvv">
+    <section id="ukur" class="sec mvv fold">
       <div class="wrap">
         <div class="sh"><p class="num" id="ukurN"></p><h2 class="stack"><span id="ukurA"></span><em id="ukurB"></em></h2><p class="lead" id="ukurLead"></p></div>
         <div class="mv-grid">
@@ -179,16 +187,16 @@
         </div>
       </div>
     </section>
-    <section id="metode" class="sec">
+    <section id="metode" class="sec fold">
       <div class="wrap"><div class="sh"><h2 data-t="sec.method">Cara saya bekerja</h2></div><ol class="steps" id="method"></ol></div>
     </section>
-    <section id="riset" class="sec">
+    <section id="riset" class="sec fold">
       <div class="wrap"><div class="sh"><h2 data-t="sec.research">Riset S2</h2></div><div id="research"></div></div>
     </section>
   </div>
 
   <!-- ============ 02 SINGKATNYA / TENTANG ============ -->
-  <section id="tentang" class="sec">
+  <section id="tentang" class="sec fold">
     <div class="wrap">
       <p class="num" id="s3n"></p>
       <div class="behind">
@@ -218,7 +226,7 @@
   </section>
 
   <!-- ============ 04 PERJALANAN ============ -->
-  <section id="perjalanan" class="sec only-deep">
+  <section id="perjalanan" class="sec only-deep fold">
     <div class="wrap">
       <p class="num" id="s4n"></p>
       <h2 class="one"><span id="s4a"></span> <span id="s4b"></span></h2>
@@ -252,7 +260,7 @@
   </section>
 
   <!-- ============ 05 LABORU ============ -->
-  <section id="laboru" class="sec only-deep">
+  <section id="laboru" class="sec only-deep fold">
     <div class="wrap lab">
       <div class="lab-txt">
         <p class="num" id="s5n"></p>
@@ -267,7 +275,7 @@
 
   <!-- ============ DEEP: produk + jasa + faq ============ -->
   <div class="only-deep deep-band">
-    <section id="produk" class="sec">
+    <section id="produk" class="sec fold">
       <div class="wrap">
         <div class="sh"><h2 data-t="sec.products">Produk digital</h2><p class="lead" data-t="sec.productsLead"></p></div>
         <h3 class="h3 first" data-t="sec.showcase">Sistem siap pakai untuk perusahaan</h3>
@@ -280,27 +288,27 @@
         <div class="cards" id="pipeline"></div>
       </div>
     </section>
-    <section id="jasa" class="sec">
+    <section id="jasa" class="sec fold">
       <div class="wrap">
         <div class="sh"><h2 data-t="sec.services">Jasa</h2><p class="lead" data-t="sec.servicesLead"></p></div>
         <div class="cards" id="services"></div>
         <p class="note"><span data-t="lbl.priceNote"></span> <span data-t="lbl.idr"></span></p>
       </div>
     </section>
-    <section id="kenapa-tidak" class="sec mvv">
+    <section id="kenapa-tidak" class="sec mvv fold">
       <div class="wrap">
         <div class="sh"><p class="num" id="kenapa-tidakN"></p><h2 class="stack"><span id="kenapa-tidakA"></span><em id="kenapa-tidakB"></em></h2><p class="lead" id="kenapa-tidakLead"></p></div>
         <div id="objList"></div>
       </div>
     </section>
-    <section id="purnajual" class="sec mvv">
+    <section id="purnajual" class="sec mvv fold">
       <div class="wrap">
         <div class="sh"><p class="num" id="purnajualN"></p><h2 class="stack"><span id="purnajualA"></span><em id="purnajualB"></em></h2><p class="lead" id="purnajualLead"></p></div>
         <ol class="path six" id="afSteps"></ol>
         <blockquote class="quote mv-quote"><span aria-hidden="true">“</span><p id="afQuote"></p><cite>Auzan · follow-up</cite></blockquote>
       </div>
     </section>
-    <section id="faq" class="sec">
+    <section id="faq" class="sec fold">
       <div class="wrap"><div class="sh"><h2 data-t="sec.faq">FAQ</h2></div><div id="faqList"></div></div>
     </section>
   </div>

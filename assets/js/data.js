@@ -596,7 +596,7 @@
     /* [tahun, judul, keterangan, link opsional] */
     awards: [
       ['2020', L('Juara 1 Sistem Kemudi & Pengereman', '1st place, Steering & Braking'), L('Kontes Mobil Hemat Energi nasional, kategori Urban · saya General Manager tim', 'National energy-efficient car contest, Urban class · I was team General Manager')],
-      ['2020', L('Lolos Shell Eco-marathon Asia', 'Qualified for Shell Eco-marathon Asia'), L('Lolos fase 3, lalu ikut Pitch the Future di Virtual League 2021', 'Passed phase 3, then joined Pitch the Future in the 2021 Virtual League'), 'https://www.shellecomarathon.com/'],
+      ['2020', L('Lolos Shell Eco-marathon Asia', 'Qualified for Shell Eco-marathon Asia'), L('Lolos sampai fase 3', 'Passed through phase 3'), 'https://www.shellecomarathon.com/'],
       ['2019', L('Juara 3 Urban Diesel · 87 km/liter', '3rd place, Urban Diesel · 87 km/litre'), L('KMHE 2019 di Universitas Negeri Malang · tim inti chassis dan time keeper', 'KMHE 2019 in Malang · core chassis team and time keeper'), 'https://unesa.ac.id/persiapan-terbatas-garnesa-racing-team-sabet-juara-3-kategori-urban-diesel-kmhe-2019/']
     ],
     s4: { n: '04 / PERJALANAN', a: L('Membuat semuanya', 'Making everything'), b: L('terukur.', 'measurable.'), w1: L('Kemenangan kecil.', 'Little wins.'), w2: L('Arti besar.', 'Big meaning.') },

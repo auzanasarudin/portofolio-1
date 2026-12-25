@@ -45,6 +45,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  */function n(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=n,r.isNCNameChar=function(e){return n(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
 //# sourceMappingURL=exceljs.min.js.map</script><script>window.XJS_SRC=document.getElementById("xjs").textContent;Object.defineProperty(window,"ExcelJS",{configurable:true,get(){delete window.ExcelJS;(0,eval)(XJS_SRC);return window.ExcelJS},set(v){Object.defineProperty(window,"ExcelJS",{value:v,writable:true,configurable:true})}});</script>
 <script src="../vendor/jszip-3.10.1.b5d02b3f.js"></script>
+<script src="../vendor/real3d.5c2c52f0.js"></script>
 <style>
 :root{--bg:#F6F3EE;--sf:#fff;--sf2:#F1EBE2;--ac:#1D7A50;--ac2:#5CB88A;--tx:#1F1D2B;--mu:#8B8579;--side:#1F1D2B;--bd:#E8E0D4;--sh:0 1px 2px rgba(31,29,43,.06),0 10px 28px rgba(31,29,43,.07);--h1:34px}
 [data-t=dark]{--bg:#0E131D;--sf:#171E2C;--sf2:#202A3D;--tx:#E6EBF4;--mu:#8793AB;--side:#090D15;--bd:#2A3550;--sh:0 1px 2px #0006,0 10px 28px #0005}
@@ -13378,7 +13379,7 @@ window.grafX=grafX;window.ARCX={alistData,priceDB,koUsage,stDetail,stackCols,hba
    Database gambar: Export sistem (Item Code, Item Name, File Path, …) + folder gambar — preview & cari. Semua lokal. */
 (()=>{
 const PK=window.PK={rows:[],img:{},out:{},db:null,sel:-1};const COLORS=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'];
-S.pk=Object.assign({base:'C:\\LABORU\\Demo)\\Part ED',sub:'20 Ton',q:'',tab:'make',contrast:1.15,lv:48},S.pk||{});
+S.pk=Object.assign({base:'C:\\LABORU\\Demo)\\Part ED',sub:'150cc',q:'',tab:'make',contrast:1.15,lv:48},S.pk||{});
 const idbP=(k,v)=>idb().then(d=>new Promise(a=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>a()})),idbG=k=>idb().then(d=>new Promise(a=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>a(q.result)}));
 idbG('pk:rows').then(r=>{if(r&&!PK.rows.length){PK.rows=r.rows||[];(r.imgs||[]).forEach(([k,b])=>PK.img[k]=b);if(V.view==='pk')draw()}});
 idbG('pk:db').then(d=>{if(d)PK.db=d});
@@ -13423,7 +13424,7 @@ window.pkFiles=async files=>{let n=0;for(const f of files){if(/\.(png|jpe?g|bmp|
     if(keyIdx(H,/file\s*path/i)>=0&&ic>=0){return pkDb(T,f.name)}const IM=await xlImgs(T);let ni=0;for(let ri=1;ri<T.length;ri++){const r=T[ri];const code=r[ic<0?0:ic];if(!code)continue;addRow({code,color:cc>=0&&r[cc]?String(r[cc]).toUpperCase():'N10 BLACK',note:nc>=0?r[nc]||'':'',sub:sc>=0&&r[sc]?r[sc]:S.pk.sub});if(IM[ri]){await attach(code,IM[ri]);ni++}n++}if(ni)toast(ni+' gambar diambil dari Excel (sesuai baris Item Code).')}}
   persist();toast(n+' item / gambar ditambahkan.');pkDraw()};
 window.pkTpl=async()=>{const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('PICKING LIST');ws.addRow(['Item Code','Gambar (tempel screenshot 3D di sel ini — Place over cell / in cell)','Warna (pilih SATU: ED PAINT / HG BLACK / N10 BLACK / RELIABLE ORANGE)','Catatan (opsional, mis. ADA LUBANG)','Sub folder (opsional, mis. 20 Ton)']);
-  [['MX848/88031','','N10 BLACK','','20 Ton'],['MX122/65819','','ED PAINT','ADA LUBANG','20 Ton']].forEach(r=>ws.addRow(r));ws.getRow(1).font={bold:true};ws.getRow(1).alignment={wrapText:true,vertical:'middle'};ws.columns=[{width:16},{width:34},{width:24},{width:26},{width:14}];for(let r=2;r<=40;r++)ws.getRow(r).height=110;
+  [['MX848/88031','','N10 BLACK','','150cc'],['MX122/65819','','ED PAINT','ADA LUBANG','150cc']].forEach(r=>ws.addRow(r));ws.getRow(1).font={bold:true};ws.getRow(1).alignment={wrapText:true,vertical:'middle'};ws.columns=[{width:16},{width:34},{width:24},{width:26},{width:14}];for(let r=2;r<=40;r++)ws.getRow(r).height=110;
   for(let r=2;r<=300;r++)ws.getCell('C'+r).dataValidation={type:'list',allowBlank:true,formulae:['"ED PAINT,HG BLACK,N10 BLACK,RELIABLE ORANGE"']};dlf(new Blob([await wb.xlsx.writeBuffer()]),'TEMPLATE_PICKING_LIST.xlsx')};
 /* ---------- simpan bulk + CSV ---------- */
 const csvPath=r=>[S.pk.base.replace(/[\\/]+$/,''),r.sub].filter(Boolean).join('\\')+'\\'+r.code+'.png';
@@ -14128,7 +14129,7 @@ start();
 (()=>{
 const DEMO=window.DEMO={on:false};let REAL=null;
 let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646},pick=a=>a[Math.floor(rnd()*a.length)],r2=(a,b,d=2)=>+(a+rnd()*(b-a)).toFixed(d);
-const NAMES=['BRACKET','COVER;MOTOR','SWINGARM','RANGKA','FRAME;BATERAI','ADD;RANGKA','BRACKET;CONTROLLER','PLATE;STEP','COVER;UNDER','STAY;KABEL','GUARD;CYLINDER','BOSS;PIN','COVER;TANGKI','COVER;SAMPING','BEHEL','BRACKET;LAMP','SUPPORT;JOK','COVER;REAR','BRACKET;BATTERY','PLATE;BASE','FRAME;UTAMA','BRACKET;CHARGER','COVER;TOOL BOX','STAY;MIRROR'];
+const NAMES=['BRACKET','COVER;MOTOR','SWINGARM','RANGKA','FRAME;BATERAI','ADD;RANGKA','BRACKET;CONTROLLER','PLATE;STEP','COVER;UNDER','STAY;KABEL','GUARD;RANTAI','BOSS;PIN','COVER;TANGKI','COVER;SAMPING','BEHEL','BRACKET;LAMP','SUPPORT;JOK','COVER;REAR','BRACKET;BATTERY','PLATE;BASE','FRAME;UTAMA','BRACKET;CHARGER','COVER;TOOL BOX','STAY;MIRROR'];
 const PCS=['S023HB','S023TY','CA20HB','S003FB','P023TY','S123HB','CA20TY','P003MB'];
 function build(){sd=7;const today=new Date().toISOString().slice(0,10),now=new Date().toISOString();
   /* referensi PT demo */const price={},layer={},legend={TY:'WP Taxy Yellow',HB:'WP High Gloss Black',FB:'Ftalit Black',MB:'Mightylac Black'};PCS.forEach(k=>{const b=/^CA/.test(k)?3.1:/^S1/.test(k)?4.6:/^P/.test(k)?3.4:2.7;price[k]={2025:+(b*0.95).toFixed(3),2026:b,2027:+(b*1.06).toFixed(3)};layer[k]=/^CA/.test(k)?['ED','Cream KP','Top Coat']:/^S1/.test(k)?['Primer Cream','Cream KP','Top Coat']:['Cream KP','Top Coat']});
@@ -16096,15 +16097,16 @@ setTimeout(mount,800);
     const ren = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); ren.setPixelRatio(Math.min(2, root.devicePixelRatio || 1));
     ren.setSize(host.clientWidth || 640, host.clientHeight || 460); host.appendChild(ren.domElement); VW.ren = ren;
     const sc = new T.Scene(); sc.background = new T.Color(document.body.classList.contains('dark') ? 0x1f1f23 : 0xf4f5f7); VW.sc = sc;
-    sc.add(new T.HemisphereLight(0xffffff, 0x8899aa, 1.1)); const dl = new T.DirectionalLight(0xffffff, 0.9); dl.position.set(1, 2, 1.5); sc.add(dl);
+
     const cam = new T.PerspectiveCamera(40, (host.clientWidth || 640) / (host.clientHeight || 460), R / 200, R * 40); VW.cam = cam;
-    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xb8bcc4, metalness: 0.35, roughness: 0.55, transparent: true, opacity: 0.92, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1 }));
-    sc.add(m); VW.mesh = m;
-    sc.add(new T.LineSegments(new T.EdgesGeometry(g, 30), new T.LineBasicMaterial({ color: 0x55585f, transparent: true, opacity: 0.45 })));
+    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xb4b9bf, metalness: 0.7, roughness: 0.42, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1 }));
+    m.castShadow = m.receiveShadow = true; sc.add(m); VW.mesh = m;
+    sc.add(new T.LineSegments(new T.EdgesGeometry(g, 30), new T.LineBasicMaterial({ color: 0x55585f, transparent: true, opacity: 0.3 })));
     VW.O = { az: -0.9, el: 0.55, dist: R * 1.9, tg: ctr.clone() };
     /* model CAD umumnya Z-up (STL/3MF/PLY); GLB/OBJ umumnya Y-up — bisa diganti di toolbar */
     const zUp = (doc.model.up || (/\.(glb|gltf|obj)$/i.test(doc.model.name) ? 'y' : 'z')) === 'z';
     cam.up.set(0, zUp ? 0 : 1, zUp ? 1 : 0);
+    { const bb = new T.Box3().setFromObject(m), c = bb.getCenter(new T.Vector3()); R3D.studio(T, ren, sc, { r: R * 0.75, z: zUp, c: zUp ? [c.x, c.y, bb.min.z] : [c.x, bb.min.y, c.z], dark: document.body.classList.contains('dark') }); }
     const place = () => {
       const O = VW.O, c = Math.cos(O.el) * O.dist, h = Math.sin(O.el) * O.dist;
       if (zUp) cam.position.set(O.tg.x + c * Math.cos(O.az), O.tg.y + c * Math.sin(O.az), O.tg.z + h);
@@ -16561,7 +16563,8 @@ async function bgDemo(){
 }
 /* contoh improvement (menu Update data · Akunting vs Produksi) */
 function demoImp(){const out=[],d=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),K=[['ST','WD','menit',[12,60]],['ST','MC','menit',[8,35]],['PT','PT','USD',[3,14]],['KO','WD','USD',[0.8,6]]],ACT=['Optimasi parameter las robot','Ganti metode fixture','Kurangi layer cap','Ganti cat 2 lapis','Kawat 1,4 mm','Positioner datar','Shortening path robot','Eliminasi top coat area tersembunyi'];
-  for(let i=0;i<16;i++){const[k,pr,sat,[a,b]]=K[i%4],bb=r2(a,b,2),ss=+(bb*r2(.78,.97,2)).toFixed(2);out.push({e:d(-200+i*22),t:d(-210+i*22),k,a:ACT[i%ACT.length],u:i%5===4?'REKONDISI':'MX',it:'DEMO'+String(101+(i*7)%60).padStart(5,'0'),pr,b:bb,s:ss,sat,ket:'demo'})}
+  const FG=['MX110-V1_TYPE_A','MX125-V1_TYPE_A','MX150-V1_TYPE_A','MX155-V2_TYPE_A','MX160-V1_TYPE_K','MX250-V2_TYPE_E','MX125-V2_TYPE_A','MX150-V2_TYPE_E'],SFG=i=>'DEMO'+String(201+(i*6)%36).padStart(5,'0'),RK=i=>'DEMO'+String(278+(i*4)%20).padStart(5,'0');
+  for(let i=0;i<16;i++){const[k,pr,sat,[a,b]]=K[i%4],rek=i%5===4,bb=r2(a,b,2),ss=+(bb*r2(.85,.97,2)).toFixed(2),it=rek?RK(i):k==='ST'&&i%2?SFG(i):FG[i%FG.length];out.push({e:d(-170+i*10),t:d(-176+i*10),k,a:ACT[i%ACT.length],u:rek?'REKONDISI':'MX',it,pr,b:bb,s:ss,sat,ket:'demo'})}
   return out}
 function bgReal(){if(!REAL_BG)return;S.bg=REAL_BG;REAL_BG=null;Object.keys(window.__XFS||{}).forEach(k=>delete __XFS[k]);Object.keys(BGX).forEach(k=>delete BGX[k]);if(window.BGG)BGG.data=null}
 
@@ -16576,16 +16579,16 @@ async function partImg(i,nm){const c=document.createElement('canvas');c.width=90
   x.fillStyle='#3F3F46';x.beginPath();x.ellipse(cx+w*.2,cy+d*.2,26,14,0,0,Math.PI*2);x.fill();
   return await new Promise(a=>c.toBlob(a,'image/png'))}
 async function pkDemo(){if(!window.PK)return;REAL_PK={rows:PK.rows,img:PK.img,out:PK.out,db:PK.db};
-  const COL=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'],NM=['BRACKET;LAMP','COVER;UNDER','STAY;KABEL','PLATE;STEP','GUARD;CYLINDER','BRACKET;BATTERY','SUPPORT;JOK','COVER;TOOL BOX'];
+  const COL=['ED PAINT','HG BLACK','N10 BLACK','RELIABLE ORANGE'],NM=['BRACKET;LAMP','COVER;UNDER','STAY;KABEL','PLATE;STEP','GUARD;RANTAI','BRACKET;BATTERY','SUPPORT;JOK','COVER;TOOL BOX'];
   PK.rows=[];PK.img={};PK.out={};PK.db=null;
-  for(let i=0;i<NM.length;i++){const code='DEMO'+String(5100201+i*13);PK.rows.push({code,color:COL[i%4],note:i%3===0?'ADA LUBANG':'',sub:'20 Ton',ann:[],nm:NM[i]});PK.img[code]=await partImg(i,NM[i])}}
+  for(let i=0;i<NM.length;i++){const code='DEMO'+String(5100201+i*13);PK.rows.push({code,color:COL[i%4],note:i%3===0?'ADA LUBANG':'',sub:'150cc',ann:[],nm:NM[i]});PK.img[code]=await partImg(i,NM[i])}}
 function pkReal(){if(!REAL_PK)return;Object.assign(PK,REAL_PK);REAL_PK=null}
 
 /* --------------------------------------------- ROBOT WELDING (sintetis) */
 function robotDemo(eng){
   const dbk={},prg={},subNames={},manualLen={},mainInfo={};
   const mkDbk=(no,nm,layers,base)=>{dbk[no]={no,name:nm,info:[],groove:{angle:90,type:'H-FIL'},passes:[...Array(layers)].map((_,k)=>({layer:k+1,amp:Math.round(base+k*r2(10,40,0)),volt:Math.round(r2(90,98,0)),speed:r2(26,52,1),weaveRef:0,weaveAmp:Math.round(r2(0,8,0)),weaveFreq:Math.round(r2(80,150,0)),weavePause:0,shiftLR:0,shiftUD:0,craterTime:r2(2,3,1),craterAmp:Math.round(r2(140,200,0)),craterVolt:92,cond:170}))}};
-  const PLACES=['Boss swingarm kanan','Boss swingarm kiri','Side plate joint','Bracket cylinder','Long joint atas','Long joint bawah','Boss pin tengah','Rib penguat','Cover plate','Boss kipas'];
+  const PLACES=['Boss swingarm kanan','Boss swingarm kiri','Side plate joint','Bracket shock','Long joint atas','Long joint bawah','Boss pin tengah','Rib penguat','Cover plate','Boss stang'];
   const models=[['MX150-V1','SWINGARM 150cc'],['MX155-V1','RANGKA 155cc'],['MX125-V1','SWINGARM 125cc'],['MX250-V2','RANGKA 250cc'],['MX110','SWINGARM 110cc MF']];
   let dno=100,pno=500;
   models.forEach(([m,part],mi)=>{const main=10+mi,calls=[950];const nSub=6+mi%3*2;
@@ -16905,7 +16908,7 @@ L3ASM._set=(id,k,v,soft)=>{const p=AS().parts.find(q=>q.id===id);if(!p)return;p[
 L3ASM._del=id=>{const A=AS();if(!confirm('Hapus part ini?'))return;A.parts=A.parts.filter(p=>p.id!==id);A.parts.forEach(p=>{if(p.parent===id)p.parent=''});delete GEO[id];del('l3p:'+id);persist();list();view()};
 L3ASM._pick=(id,mode)=>{if(!W)return;W.pick={id,mode,step:1};const p=AS().parts.find(q=>q.id===id);W.d.querySelector('#asmhint').textContent=mode==='pin'?`Klik titik pin/sendi pada "${p.name}"`:`Langkah 1/2: klik titik sambungan pada "${p.name}"`;list()};
 function view(){if(!W)return;const T=W.T,host=W.d.querySelector('#asmcv');if(!W.ren){const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.shadowMap.enabled=true;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;host.appendChild(r.domElement);W.ren=r;
-    const sc=new T.Scene();sc.background=new T.Color(0xF3F2EE);sc.add(new T.HemisphereLight(0xffffff,0xcfcbc2,.7));const s=new T.DirectionalLight(0xfff3e3,2.6);s.position.set(-6,8,5);s.castShadow=true;s.shadow.mapSize.set(2048,2048);sc.add(s);const f=new T.DirectionalLight(0xdde6f5,.5);f.position.set(6,4,-5);sc.add(f);
+    const sc=new T.Scene();sc.background=new T.Color(0xE4E7EA);R3D.env(T,r,sc,{i:.6});sc.add(new T.HemisphereLight(0xffffff,0xcfcbc2,.4));const s=new T.DirectionalLight(0xfff3e3,2.6);s.position.set(-6,8,5);s.castShadow=true;s.shadow.mapSize.set(2048,2048);sc.add(s);const f=new T.DirectionalLight(0xdde6f5,.5);f.position.set(6,4,-5);sc.add(f);
     const gr=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.18}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);sc.add(new T.GridHelper(40,40,0xd4d4d8,0xe4e4e7));
     const cam=new T.PerspectiveCamera(35,1,.05,500);W.sc=sc;W.cam=cam;W.sun=s;W.O={az:.8,el:.45,r:14,tg:new T.Vector3(0,1.5,0)};
     const el=r.domElement;let dr=null;el.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,b:e.button,az:W.O.az,el:W.O.el,tg:W.O.tg.clone(),mv:0};el.setPointerCapture(e.pointerId)};
@@ -17167,13 +17170,13 @@ function build(thr,selIds,unit){const T=VW.T,pos=VW.pos,t0=performance.now();con
 function autoExt(){if(!VW.vis||VW.vis.length!==VW.G.ns)VW.vis=visible(VW.T,VW.pos,VW.G);VW.sel=Uint8Array.from(VW.vis);paint();side()}
 function mount(){const T=VW.T,host=VW.box.querySelector('#p3cv'),G=VW.G;dispose();
   const ren=VW.ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setClearColor(0xe9edf2,1);ren.setSize(host.clientWidth||800,host.clientHeight||600);host.insertBefore(ren.domElement,host.firstChild);
-  const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x8a8f99,1.1));const dl=new T.DirectionalLight(0xffffff,1.6);sc.add(dl);
+  const sc=new T.Scene();R3D.studio(T,ren,sc,{r:G.R*.75,c:[(G.mn[0]+G.mx[0])/2,G.mn[1],(G.mn[2]+G.mx[2])/2]});
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(VW.pos,3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(VW.pos.length),3));g.computeVertexNormals();
   /* normal datar per segitiga supaya tepi tajam */const nr=g.attributes.normal.array;for(let t=0;t<G.nT;t++)for(let k=0;k<3;k++){nr[t*9+k*3]=G.nrm[t*3];nr[t*9+k*3+1]=G.nrm[t*3+1];nr[t*9+k*3+2]=G.nrm[t*3+2]}
-  const mesh=VW.mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));sc.add(mesh);
-  try{if(G.nT<400000){const eg=new T.EdgesGeometry(g,Math.min(VW.thr,40));sc.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:0x333840,transparent:true,opacity:.55})))}}catch(e){}
+  const mesh=VW.mesh=new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.42,clearcoat:.5,clearcoatRoughness:.25}));mesh.castShadow=mesh.receiveShadow=true;sc.add(mesh);
+  try{if(G.nT<400000){const eg=new T.EdgesGeometry(g,Math.min(VW.thr,40));sc.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:0x22262c,transparent:true,opacity:.28})))}}catch(e){}
   const c=new T.Vector3((G.mn[0]+G.mx[0])/2,(G.mn[1]+G.mx[1])/2,(G.mn[2]+G.mx[2])/2),cam=VW.cam=new T.PerspectiveCamera(40,(host.clientWidth||800)/(host.clientHeight||600),G.R/500,G.R*50);
-  const O=VW.O={az:-0.8,el:0.55,d:G.R*2.2,tg:c.clone()};VW.cam0={az:O.az,el:O.el,d:O.d,tg:c.clone()};const place=()=>{const h=O.d*Math.sin(O.el),r=O.d*Math.cos(O.el);cam.position.set(O.tg.x+r*Math.cos(O.az),O.tg.y+h,O.tg.z+r*Math.sin(O.az));cam.lookAt(O.tg);dl.position.copy(cam.position)};
+  const O=VW.O={az:-0.8,el:0.55,d:G.R*2.2,tg:c.clone()};VW.cam0={az:O.az,el:O.el,d:O.d,tg:c.clone()};const place=()=>{const h=O.d*Math.sin(O.el),r=O.d*Math.cos(O.el);cam.position.set(O.tg.x+r*Math.cos(O.az),O.tg.y+h,O.tg.z+r*Math.sin(O.az));cam.lookAt(O.tg)};
   const el=ren.domElement,rc=new T.Raycaster();let dr=null,lastH=0;
   const hit=e=>{const r=el.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=rc.intersectObject(mesh)[0];return h?G.seg[h.faceIndex]:-1};
   el.addEventListener('contextmenu',e=>e.preventDefault());
@@ -17185,7 +17188,7 @@ function mount(){const T=VW.T,host=VW.box.querySelector('#p3cv'),G=VW.G;dispose(
   const loop=()=>{if(!VW.ren)return;if(el.isConnected&&!document.hidden){place();ren.render(sc,cam)}VW.raf=requestAnimationFrame(loop)};loop();
   VW.ro=new ResizeObserver(()=>{if(!VW.ren)return;const w=host.clientWidth,h=host.clientHeight;if(w&&h){ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}});VW.ro.observe(host)}
 const segN=s=>{const G=VW.G;if(!G._sn){G._sn=new Float32Array(G.ns*3);for(let t=0;t<G.nT;t++){const q=G.seg[t],a=G.ar[t];G._sn[q*3]+=G.nrm[t*3]*a;G._sn[q*3+1]+=G.nrm[t*3+1]*a;G._sn[q*3+2]+=G.nrm[t*3+2]*a}for(let q=0;q<G.ns;q++){const l=Math.hypot(G._sn[q*3],G._sn[q*3+1],G._sn[q*3+2])||1;G._sn[q*3]/=l;G._sn[q*3+1]/=l;G._sn[q*3+2]/=l}}return[G._sn[s*3],G._sn[s*3+1],G._sn[s*3+2]]};
-function paint(){const G=VW.G,col=VW.mesh.geometry.attributes.color.array;for(let t=0;t<G.nT;t++){const s=G.seg[t];let r,g,b;if(s===VW.hv){r=1;g=.84;b=.2}else if(VW.sel[s]){const k=0.85+0.15*((s*0.37)%1);r=.953*k;g=.44*k;b=.13*k}else{r=VW.pal[s*3];g=VW.pal[s*3+1];b=VW.pal[s*3+2]}for(let k=0;k<3;k++){col[t*9+k*3]=r;col[t*9+k*3+1]=g;col[t*9+k*3+2]=b}}VW.mesh.geometry.attributes.color.needsUpdate=true}
+function paint(){const G=VW.G,col=VW.mesh.geometry.attributes.color.array;for(let t=0;t<G.nT;t++){const s=G.seg[t];let r,g,b;if(s===VW.hv){r=1;g=.84;b=.2}else if(VW.sel[s]){const k=0.85+0.15*((s*0.37)%1);r=.953*k;g=.44*k;b=.13*k}else{r=VW.pal[s*3];g=VW.pal[s*3+1];b=VW.pal[s*3+2]}r=R3D.lin(r);g=R3D.lin(g);b=R3D.lin(b);for(let k=0;k<3;k++){col[t*9+k*3]=r;col[t*9+k*3+1]=g;col[t*9+k*3+2]=b}}VW.mesh.geometry.attributes.color.needsUpdate=true}
 function side(){const G=VW.G,u=VW.unit,a=areaM2(G,VW.sel,u),n=VW.sel.reduce((x,y)=>x+y,0),tot=areaM2(G,new Uint8Array(G.ns).fill(1),u);
   VW.box.querySelector('#p3a').textContent=nf(a,4)+' m²';VW.box.querySelector('#p3n').innerHTML=`${n} dari ${G.ns} surface · total semua surface ${nf(tot,4)} m²<br>bbox ${[0,1,2].map(i=>nf(G.mx[i]-G.mn[i],1)).join(' × ')} ${u}`;
   const L=[...Array(G.ns).keys()].sort((x,y)=>G.sa[y]-G.sa[x]).slice(0,500);
@@ -17280,10 +17283,10 @@ async function attach(item){const sel='.m3slot[data-item="'+CSS.escape(item)+'"]
   mount();paint();side()}
 async function open(item){V.mci=item;draw();for(let i=0;i<40&&!(X.box&&X.item===item&&X.box.isConnected&&X.G);i++)await new Promise(r=>setTimeout(r,100));if(X.box&&X.item===item)full(true)}
 function mount(){const T=X.T,host=q('#m3cv'),G=X.G;dispose();const ren=X.ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setClearColor(0xe9edf2,1);ren.setSize(host.clientWidth||800,host.clientHeight||600);host.insertBefore(ren.domElement,host.firstChild);
-  const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x8a8f99,1.1));const dlt=new T.DirectionalLight(0xffffff,1.5);sc.add(dlt);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(X.pos,3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(X.pos.length),3));const nr=new Float32Array(X.pos.length);for(let t=0;t<G.nT;t++)for(let k=0;k<3;k++)nr.set([G.nrm[t*3],G.nrm[t*3+1],G.nrm[t*3+2]],t*9+k*3);g.setAttribute('normal',new T.BufferAttribute(nr,3));
-  const mesh=X.mesh=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));sc.add(mesh);try{if(G.nT<400000)sc.add(new T.LineSegments(new T.EdgesGeometry(g,25),new T.LineBasicMaterial({color:0x333840,transparent:true,opacity:.5})))}catch(e){}
+  const sc=new T.Scene();R3D.studio(T,ren,sc,{r:G.R*.75,c:[(G.mn[0]+G.mx[0])/2,G.mn[1],(G.mn[2]+G.mx[2])/2]});const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(X.pos,3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(X.pos.length),3));const nr=new Float32Array(X.pos.length);for(let t=0;t<G.nT;t++)for(let k=0;k<3;k++)nr.set([G.nrm[t*3],G.nrm[t*3+1],G.nrm[t*3+2]],t*9+k*3);g.setAttribute('normal',new T.BufferAttribute(nr,3));
+  const mesh=X.mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,metalness:.65,roughness:.4}));mesh.castShadow=mesh.receiveShadow=true;sc.add(mesh);try{if(G.nT<400000)sc.add(new T.LineSegments(new T.EdgesGeometry(g,25),new T.LineBasicMaterial({color:0x22262c,transparent:true,opacity:.28})))}catch(e){}
   const c=new T.Vector3((G.mn[0]+G.mx[0])/2,(G.mn[1]+G.mx[1])/2,(G.mn[2]+G.mx[2])/2),cam=new T.PerspectiveCamera(40,(host.clientWidth||800)/(host.clientHeight||600),G.R/500,G.R*50),O=X.O={az:-0.8,el:0.55,d:G.R*2.2,tg:c};X.cam0={az:O.az,el:O.el,d:O.d,tg:c.clone()};
-  const place=()=>{const h=O.d*Math.sin(O.el),r=O.d*Math.cos(O.el);cam.position.set(O.tg.x+r*Math.cos(O.az),O.tg.y+h,O.tg.z+r*Math.sin(O.az));cam.lookAt(O.tg);dlt.position.copy(cam.position)};
+  const place=()=>{const h=O.d*Math.sin(O.el),r=O.d*Math.cos(O.el);cam.position.set(O.tg.x+r*Math.cos(O.az),O.tg.y+h,O.tg.z+r*Math.sin(O.az));cam.lookAt(O.tg)};
   const el=ren.domElement,rc=new T.Raycaster();let dr=null;const hit=e=>{const r=el.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=rc.intersectObject(mesh)[0];return h?G.seg[h.faceIndex]:-1};
   el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,az:O.az,el:O.el,tg:O.tg.clone(),b:e.button,mv:0};el.setPointerCapture(e.pointerId)});
   el.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.mv=Math.max(dr.mv,Math.abs(dx)+Math.abs(dy));if(dr.b===0&&!e.shiftKey){O.az=dr.az+dx*0.008;O.el=Math.max(-1.5,Math.min(1.5,dr.el+dy*0.008))}else{const k=O.d/el.clientHeight,rr=new T.Vector3().setFromMatrixColumn(cam.matrix,0),u=new T.Vector3().setFromMatrixColumn(cam.matrix,1);O.tg.copy(dr.tg).addScaledVector(rr,-dx*k).addScaledVector(u,dy*k)}});
@@ -17291,7 +17294,7 @@ function mount(){const T=X.T,host=q('#m3cv'),G=X.G;dispose();const ren=X.ren=new
   el.addEventListener('wheel',e=>{e.preventDefault();O.d=Math.max(G.R*0.05,Math.min(G.R*20,O.d*(1+Math.sign(e.deltaY)*0.12)))},{passive:false});
   const loop=()=>{if(!X.ren)return;if(el.isConnected&&!document.hidden){place();ren.render(sc,cam)}X.raf=requestAnimationFrame(loop)};loop();
   X.ro=new ResizeObserver(()=>{if(!X.ren)return;const w=host.clientWidth,h=host.clientHeight;if(w&&h){ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}});X.ro.observe(host)}
-function paint(){const G=X.G,col=X.mesh.geometry.attributes.color.array;for(let t=0;t<G.nT;t++){const s=G.seg[t],f=X.F[s];let c=X.sel[s]?KC[f.k]:[0.78,0.79,0.81];if(s===X.hv)c=[1,0.84,0.2];for(let k=0;k<3;k++)col.set(c,t*9+k*3)}X.mesh.geometry.attributes.color.needsUpdate=true}
+function paint(){const G=X.G,col=X.mesh.geometry.attributes.color.array;for(let t=0;t<G.nT;t++){const s=G.seg[t],f=X.F[s];let c=X.sel[s]?KC[f.k]:[0.78,0.79,0.81];if(s===X.hv)c=[1,0.84,0.2];c=c.map(R3D.lin);for(let k=0;k<3;k++)col.set(c,t*9+k*3)}X.mesh.geometry.attributes.color.needsUpdate=true}
 const fdesc=f=>f.k==='plane'?nf(Math.max(f.L,f.Wd),1)+' × '+nf(Math.min(f.L,f.Wd),1)+' mm':f.k==='hole'||f.k==='boss'?'Ø'+nf(f.D,2)+' × '+nf(f.dep,1)+' mm'+(f.cov<300?' · busur '+nf(f.cov,0)+'°':''):nf(f.area*1e6,0)+' mm²';
 function opsPanel(){const el=X.box&&X.box.querySelector('#m3op');if(!el)return;const P=W(),R=P.repo,it=X.item;let C;try{C=P.machSvc.calcItem(it)}catch(e){el.innerHTML='';return}
   const tools=R.table('tools'),OPS=P.mach.OPS,o2=(L,v)=>L.map(([k,l])=>`<option value="${H(k)}" ${String(k)===String(v)?'selected':''}>${H(l)}</option>`).join('');

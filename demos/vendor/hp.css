@@ -1,0 +1,54 @@
+/* Tampilan HP untuk keempat demo. Dimuat paling akhir; hanya aktif di layar sempit. */
+@media (max-width:760px){
+html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+/* menu samping menjadi bilah bawah yang bisa digeser, dengan nama menu */
+html body .app,html body .app.min,html body .app.mini{display:block!important;height:calc(100dvh - 60px - env(safe-area-inset-bottom,0px))!important}
+html body .app>aside{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;width:auto!important;height:calc(60px + env(safe-area-inset-bottom,0px))!important;min-height:0!important;padding:4px 6px env(safe-area-inset-bottom,0px)!important;margin:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;z-index:60;border:0!important;border-top:1px solid var(--bd,#e5e7eb)!important;border-radius:0!important;background:var(--sf,var(--card,#fff))!important;box-shadow:0 -4px 16px rgba(0,0,0,.06)!important;scrollbar-width:none;overscroll-behavior-x:contain}
+html body .app>aside::-webkit-scrollbar{display:none}
+html body .app>aside>nav,html body .app>aside .sfoot{display:contents!important}
+html body .app>aside .lgrow,html body .app>aside .sp,html body .app>aside .ngrp,html body .app>aside #conn,html body .app>aside #svst,html body .app>aside #fwcr,html body .app>aside #kwfoot,html body .app>aside #cbtn,html body .app>aside #mode{display:none!important}
+html body .app>aside .nv{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;flex:0 0 auto!important;width:74px!important;height:52px!important;padding:3px 2px!important;margin:0!important;border-radius:10px!important;position:relative}
+html body .app>aside .nv .t{display:block!important;width:100%;font-size:10px!important;line-height:1.15!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1!important}
+html body .app>aside .nv small{display:none!important}
+html body main{width:auto!important;height:100%!important;max-width:100vw;box-sizing:border-box}
+/* kartu berderet ke bawah, tidak dijepit */
+html body main :is(.g2,.g2e,.g3,.g3v,.cpg,.bgg,.v2,.sgr,.fwg){grid-template-columns:minmax(0,1fr)!important}
+html body main :is(.g2,.g2e,.g3,.g3v,.cpg)>*{grid-column:auto!important;min-width:0;max-width:100%}
+html body main .cpside{position:static!important;width:auto!important}
+html body main :is(.spkpi,.mgg){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body main .mgg>*{grid-column:auto!important;min-width:0}
+html body main :is(.mgg [style*="span 3"],.mgg [style*="span 2"]){grid-column:1/-1!important}
+html body main .pkbar{flex-wrap:wrap!important;min-width:0}
+html body main .pkbar>*{max-width:100%;min-width:0}
+html body main .pkf{flex-wrap:wrap;min-width:0}
+html body main :is(.imf,.pkf) :is(input,select){max-width:100%!important;min-width:0!important}
+html body main .pkacts{flex-wrap:wrap!important}
+html body main .card{max-width:100%;min-width:0;box-sizing:border-box}
+html body main .cps{overflow-x:auto}
+html body main .top>.seg,html body main .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+html body main .seg button{white-space:nowrap;flex:0 0 auto}
+/* iOS memperbesar halaman bila huruf input di bawah 16px */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}
+html body dialog{max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+/* pesan melayang berada di atas bilah menu */
+html body #toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important;width:max-content;max-width:calc(100vw - 32px)}
+html body.is-demo::after{content:"Mode demo · data contoh, tidak disimpan"!important;bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;padding:4px 12px!important;font-size:11px!important;white-space:nowrap;opacity:.92;pointer-events:none}
+/* judul kartu + label: label turun ke baris berikut, tidak menimpa judul */
+html body main .card>:first-child:has(.chip,.tag,.dl,.bdg),html body main .ch2{flex-wrap:wrap!important}
+html body main .top{padding-right:0!important}
+/* maskot pembuka tidak menutup layar */
+html body .pzdim{display:none!important}
+/* baris tab tidak boleh gepeng; pilihan tidak terpotong */
+html body main .seg,html body main>.top,html body main .tabs{flex-shrink:0!important}
+html body main :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])){min-height:38px;height:auto!important;padding-top:6px!important;padding-bottom:6px!important;line-height:1.3!important}
+html body main .top .tbx2{position:static!important;margin:0!important;justify-content:flex-start!important;width:100%;padding-right:70px;box-sizing:border-box}
+html body main .xbar>.top{flex-wrap:wrap!important;width:auto!important;max-width:100%}
+html body main .imf{max-width:100%!important}
+html body main .pkbar :is(input:not([type=checkbox]):not([type=radio]),select){max-width:calc(100vw - 58px)!important;box-sizing:border-box}
+/* label di atas kolom isian, bukan di sampingnya */
+html body main .pkbar>label.imf:not(:has(input[type=checkbox])){flex-direction:column!important;align-items:stretch!important}
+html body main .imf>span{white-space:normal}
+html body main .pkbar{flex-wrap:wrap!important}
+html body main .pkbar>label.imf:not(:has(input[type=checkbox])){flex:1 1 100%!important;width:100%!important}
+html body main .pkbar>label.imf>input,html body main .pkbar>label.imf>select{width:100%!important}
+}

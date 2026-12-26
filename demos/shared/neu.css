@@ -79,3 +79,14 @@ body{font-size:13.5px}
 .t th,.kpi .l{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
 .mb-t b{background:var(--fg)}
 .tips li{border-left-color:var(--accent)}
+/* HP: huruf kecil dinaikkan, sasaran sentuh cukup besar */
+@media (max-width:620px){
+  .t th,.kpi .l,.top .sub,.viz-tip .tt,.kv dt,.notes small,.cls{font-size:11.5px}
+  .t small{font-size:12px}
+  .mb-r{grid-template-columns:128px minmax(0,1fr) 44px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
+  .btn,.seg button,.nav a,.nav button{min-height:40px}
+  .app{grid-template-rows:none!important;grid-auto-rows:auto;align-content:start}
+  .kpi{padding-inline:14px!important;min-width:0}
+  .kpi .v{font-size:clamp(20px,6vw,24px)!important;letter-spacing:-.02em}
+}

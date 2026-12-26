@@ -237,10 +237,13 @@
     document.querySelectorAll('.case').forEach(function (c) { var x = I.list.filter(function (y) { return 'case-' === c.id.slice(0, 5) && y.to === c.id; })[0], tl = c.querySelector('.ttl'); if (x && tl && !c.querySelector('.hl-imp')) tl.insertAdjacentHTML('afterend', '<p class="hl-imp">' + esc(tx(x.t0) + ' → ' + tx(x.t1) + ' · ' + tx(x.what)) + '</p>'); });
   }
   function fold() {
-    var open = lang === 'id' ? 'Buka detail' : 'Show details', close = lang === 'id' ? 'Tutup detail' : 'Hide details';
+    var close = lang === 'id' ? 'Tutup detail' : 'Hide details';
+    var NM = { tentang: ['Buka cerita saya', 'Open my story'], perjalanan: ['Buka perjalanan kerja', 'Open my career path'], laboru: ['Buka cerita LABORU', 'Open the LABORU story'] };
     var mk = function (host, body, extraCls) {
+      var sc = host.closest('section'), nm = !extraCls && sc && NM[sc.id], open = nm ? nm[lang === 'id' ? 0 : 1] : (lang === 'id' ? 'Buka detail' : 'Show details');
       var btn = host.querySelector(':scope > .fold-btn');
-      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn ghost sm fold-btn' + (extraCls || ''); btn.setAttribute('aria-expanded', 'false'); body.hidden = true; body.after(btn); btn.addEventListener('click', function () { var o = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(o)); body.hidden = !o; btn.textContent = (o ? close : open) + (o ? ' ▴' : ' ▾'); }); }
+      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn ghost sm fold-btn' + (extraCls || ''); btn.setAttribute('aria-expanded', 'false'); body.hidden = true; body.after(btn); btn.addEventListener('click', function () { var o = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(o)); body.hidden = !o; btn.textContent = btn.getAttribute(o ? 'data-c' : 'data-o') + (o ? ' ▴' : ' ▾'); }); }
+      btn.setAttribute('data-o', open); btn.setAttribute('data-c', close);
       var o = btn.getAttribute('aria-expanded') === 'true'; btn.textContent = (o ? close : open) + (o ? ' ▴' : ' ▾');
     };
     document.querySelectorAll('section.fold > .wrap').forEach(function (w) {
@@ -268,18 +271,20 @@
     var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat cara hitung & 19 pekerjaannya' : 'See the method & all 19 tasks') + AR + '</button>';
   }
 
-  var ftG = 'all';
+  var ftG = 'all', ftAll = false;
   function rFeats() {
     var F = D.mvv && D.mvv.feats; if (!F || !$('#ftGrid')) return;
     set('ftN', tx(F.n)); set('ftA', tx(F.a)); set('ftB', tx(F.b)); set('ftLead', tx(F.lead)); set('ftNote', tx(F.note));
     var deep = mode === 'deep', gn = {}; F.groups.forEach(function (g) { gn[g.k] = tx(g.n); });
     $('#ftF').innerHTML = [['all', tx(F.all)]].concat(F.groups.map(function (g) { return [g.k, tx(g.n)]; })).map(function (g) { return '<button type="button" data-ftg="' + g[0] + '" aria-pressed="' + (ftG === g[0]) + '">' + esc(g[1]) + '</button>'; }).join('');
     var list = deep ? F.list.filter(function (x) { return ftG === 'all' || x.g === ftG; }) : F.ov.map(function (id) { return F.list.filter(function (x) { return x.id === id; })[0]; });
+    /* HP: Mendalam mulai dari 6 kartu, sisanya dibuka lewat tombol */
+    var rest = deep && !ftAll && ftG === 'all' && window.innerWidth <= 620 ? list.length - 6 : 0; if (rest > 0) list = list.slice(0, 6);
     $('#ftGrid').innerHTML = list.map(function (x) {
       return '<article class="ft"><a class="ft-img" href="' + x.demo + '"><img loading="lazy" src="assets/img/fitur/' + x.img + '.webp" alt="' + esc(tx(x.n)) + '" width="1200" height="750"></a><div class="ft-b"><p class="wk-kind">' + esc(gn[x.g]) + '</p>' +
         '<p class="wk-t"><s>' + esc(tx(x.t0)) + '</s><span aria-hidden="true">→</span><b>' + esc(tx(x.t1)) + '</b></p><h3 class="ft-n">' + esc(tx(x.n)) + '</h3>' +
         (deep ? '<p class="ft-p"><span>' + esc(tx(F.pain)) + '</span>' + esc(tx(x.pain)) + '</p><p class="ft-p ok"><span>' + esc(tx(F.does)) + '</span>' + esc(tx(x.does)) + '</p><a class="tlink" href="' + x.demo + '">' + esc(tx(F.open)) + AR + '</a>' : '') + '</div></article>';
-    }).join('') + (deep ? '' : '<p class="ft-more"><button type="button" class="btn" data-mode-btn="deep" data-anchor="fitur">' + esc(tx(F.more)) + AR + '</button></p>');
+    }).join('') + (deep ? (rest > 0 ? '<p class="ft-more"><button type="button" class="btn" data-ftall>' + (lang === 'id' ? 'Lihat ' + rest + ' fitur lainnya' : 'See ' + rest + ' more features') + ' ↓</button></p>' : '') : '<p class="ft-more"><button type="button" class="btn" data-mode-btn="deep" data-anchor="fitur">' + esc(tx(F.more)) + AR + '</button></p>');
   }
   function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); rFeats(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
 
@@ -291,7 +296,7 @@
   }
   function showLb() {
     var g = D.gallery[lbList[lbIdx]], c = g.c && caseById(g.c);
-    $('#lbImg').src = 'assets/img/g/' + g.f + '.webp'; $('#lbImg').width = g.s[0] * 2; $('#lbImg').height = g.s[1] * 2; $('#lbImg').alt = tx(g.cap); set('lbCap', tx(g.cap));
+    $('#lbImg').src = 'assets/img/g/' + g.f + '.webp'; $('#lbImg').width = g.s[0] * 2; $('#lbImg').height = g.s[1] * 2; $('#lbImg').alt = tx(g.cap); $('#lbImg').className = g.s[1] > g.s[0] ? 'tall' : ''; $('#lbImg').parentNode.scrollLeft = 0; set('lbCap', tx(g.cap));
     $('#lbActs').innerHTML = g.demo ? '<a class="btn pri sm" href="' + g.demo + '">' + esc(tx(V.open)) + AR + '</a>' : c ? '<a class="btn pri sm" href="' + c.demo + '">' + esc(tx(V.open)) + AR + '</a><button type="button" class="btn sm" data-go-deep="case-' + c.id + '" data-lb="close">' + esc(tx(V.readCase)) + '</button>' : '<a class="btn pri sm" href="' + D.links.laboru + '"' + EXT + '>LABORU ↗</a>';
     $('#lbClose').setAttribute('aria-label', tx(V.close));
   }
@@ -330,6 +335,7 @@
     var t = e.target; if (!t.closest) return;
     var b = t.closest('[data-lang]'); if (b) return setLang(b.getAttribute('data-lang'));
     b = t.closest('[data-lb]'); if (b) { var k = b.getAttribute('data-lb'); if (k === 'close') closeLb(); if (k === 'prev') { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLb(); } if (k === 'next') { lbIdx = (lbIdx + 1) % lbList.length; showLb(); } }
+    if (t.closest('[data-ftall]')) { ftAll = true; rFeats(); return; }
     b = t.closest('[data-ftg]'); if (b) { ftG = b.getAttribute('data-ftg'); rFeats(); return; }
     b = t.closest('[data-mode-btn]'); if (b) return setMode(b.getAttribute('data-mode-btn'), b.getAttribute('data-anchor'));
     b = t.closest('[data-go-deep]'); if (b) return setMode('deep', b.getAttribute('data-go-deep'));

@@ -219,7 +219,10 @@
     isOpen = open; el.panel.hidden = !open; el.btn.setAttribute('aria-expanded', String(open)); el.nudge.hidden = true; clearTimeout(nudgeT);
     if (open) { store.set('labo_nudged', '1'); if (!started) { started = true; go('start'); } if (window.innerWidth >= 700) el.input.focus({ preventScroll: true }); }
   }
-  function nudge(text, ms) { if (isOpen || !el.nudge) return; el.nudgeTxt.textContent = text; el.nudge.hidden = false; clearTimeout(nudgeT); nudgeT = setTimeout(function () { el.nudge.hidden = true; }, ms || 12000); }
+  var phone = function () { return window.innerWidth <= 620; }, atHero = function () { return window.scrollY < window.innerHeight * 0.9; };
+  /* di HP balon tidak boleh menutup tombol utama di layar pertama */
+  window.addEventListener('scroll', function () { if (el.nudge && !el.nudge.hidden && phone() && atHero()) el.nudge.hidden = true; }, { passive: true });
+  function nudge(text, ms) { if (isOpen || !el.nudge || (phone() && atHero())) return; if (phone()) ms = Math.min(ms || 6000, 6000); el.nudgeTxt.textContent = text; el.nudge.hidden = false; clearTimeout(nudgeT); nudgeT = setTimeout(function () { el.nudge.hidden = true; }, ms || 12000); }
 
   function build() {
     var i = id();
@@ -240,7 +243,7 @@
 
   /* ajakan ke Mendalam saat pembaca Ringkas sampai di bagian bawah */
   var deepNudged = false, lanjut = document.getElementById('lanjut');
-  if (lanjut && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !deepNudged && !deep()) { deepNudged = true; face('wow', 1600); nudge(id() ? 'Itu tadi versi ringkas. Klik saya kalau mau langsung ke bagian tertentu di versi lengkap.' : 'That was the short version. Click me to jump to any part of the full version.', 10000); } }); }, { threshold: 0.5 }).observe(lanjut);
+  if (lanjut && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !deepNudged && !deep() && !phone()) { deepNudged = true; face('wow', 1600); nudge(id() ? 'Itu tadi versi ringkas. Klik saya kalau mau langsung ke bagian tertentu di versi lengkap.' : 'That was the short version. Click me to jump to any part of the full version.', 10000); } }); }, { threshold: 0.5 }).observe(lanjut);
 
   host.addEventListener('click', function (e) {
     var t = e.target, k = t.getAttribute && t.getAttribute('data-labo');

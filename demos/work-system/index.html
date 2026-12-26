@@ -11073,4 +11073,4 @@ function initPeas(){PEAS.init({quiet:c=>true,img:window.PEAS_IMG,kb:KW_KB,name:'
  const t=window.toast;window.toast=(m,ms)=>{t(m,ms);try{PEAS.notify(m)}catch(e){}}}
 
 (async()=>{shell();await loadExtra();await rebuild();draw();initPeas()})().catch(e=>{document.getElementById('bd').innerHTML='<div class="empty">Galat memuat: '+e.message+'</div>';console.error(e)});
-</script></body></html>
+</script><link rel="stylesheet" href="../vendor/hp.css"><script src="../vendor/hp.js"></script></body></html>

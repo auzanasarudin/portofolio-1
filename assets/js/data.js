@@ -620,6 +620,7 @@
   /* w×h = ukuran asli gambar, supaya tampil proporsional tanpa terpotong */
   var W = [720, 450], P = [360, 613], H = [720, 405];
   S.gallery = [
+    { f: 'p3d-tur', t: 'workflow', demo: 'demos/pabrik-3d/index.html', cap: L('Tur pabrik 3D · dari gudang sampai kirim', '3D factory tour · from warehouse to dispatch'), s: W },
     { f: 'ws-overview', t: 'sistem', demo: 'demos/work-system/index.html', cap: L('LABORU Work System · ringkasan direktur', 'LABORU Work System · director overview'), s: W },
     { f: 'ws-nego', t: 'sistem', demo: 'demos/work-system/index.html#knego', cap: L('Estimasi harga & waktu penyelesaian', 'Pricing & lead-time estimate'), s: W },
     { f: 'ws-absensi', t: 'sistem', demo: 'demos/work-system/index.html#kat', cap: L('Absensi: jam masuk jadi kondisi & kapasitas', 'Attendance: clock-in becomes condition & capacity'), s: W },

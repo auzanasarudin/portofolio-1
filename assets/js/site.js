@@ -64,7 +64,7 @@
     set('s1a', lang === 'id' ? 'Semua cuplikan' : 'All screenshots'); set('s1lead', lang === 'id' ? 'Klik untuk memperbesar.' : 'Click to enlarge.');
     $('#filters').innerHTML = V.filters.map(function (f) { return '<button type="button" data-filter="' + f[0] + '" aria-pressed="' + (gFilter === f[0]) + '">' + esc(tx(f[1])) + '</button>'; }).join('');
     $('#gal').innerHTML = D.gallery.map(function (g, i) {
-      var tag = g.t === 'laboru' ? 'LABORU' : g.t === 'sistem' ? 'Demo' : (g.c ? tx(caseById(g.c).name) : '');
+      var tag = g.t === 'laboru' ? 'LABORU' : g.t === 'sistem' ? 'Demo' : (g.c ? tx(caseById(g.c).name) : 'Demo');
       return '<button type="button" class="tile' + (g.s[1] > g.s[0] ? ' tall' : '') + '" data-g="' + i + '"' + (tileHidden(g, i) ? ' hidden' : '') + '>' +
         (g.s[1] > g.s[0] ? '<img class="bg" src="assets/img/g/' + g.f + '-s.webp" loading="lazy" decoding="async" alt="">' : '') +
         '<img src="assets/img/g/' + g.f + '-s.webp" width="' + g.s[0] + '" height="' + g.s[1] + '" loading="lazy" decoding="async" alt="">' +

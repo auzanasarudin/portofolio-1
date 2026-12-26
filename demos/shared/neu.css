@@ -89,4 +89,5 @@ body{font-size:13.5px}
   .app{grid-template-rows:none!important;grid-auto-rows:auto;align-content:start}
   .kpi{padding-inline:14px!important;min-width:0}
   .kpi .v{font-size:clamp(20px,6vw,24px)!important;letter-spacing:-.02em}
+  .app input,.app select,.app textarea{min-width:0;max-width:100%}
 }

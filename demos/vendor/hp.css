@@ -51,4 +51,6 @@ html body main .imf>span{white-space:normal}
 html body main .pkbar{flex-wrap:wrap!important}
 html body main .pkbar>label.imf:not(:has(input[type=checkbox])){flex:1 1 100%!important;width:100%!important}
 html body main .pkbar>label.imf>input,html body main .pkbar>label.imf>select{width:100%!important}
+/* layout 3D: slot tim tidak menimpa pilihan peta */
+html body main #l3slot{display:none!important}
 }

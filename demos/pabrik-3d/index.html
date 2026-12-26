@@ -14,7 +14,8 @@ body{background:#0e1210;color:#fff;font:16px/1.5 Jakarta,system-ui,sans-serif;ov
 #s{position:fixed;inset:0;overflow:hidden}
 #s{touch-action:pan-y}#s img{-webkit-user-drag:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 #s img.on{opacity:1}
-#s::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 22%,#0000 34%,#000b 66%,#000d)}
+#k{position:absolute;inset:0;visibility:hidden}.d3 #k{visibility:visible}.d3 #s img{visibility:hidden}.d3 #s{touch-action:none}
+#s::after{pointer-events:none;content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 22%,#0000 34%,#000b 66%,#000d)}
 header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) max(16px,2.4vw) 0;z-index:2}
 header b{font-size:15px;flex:1}
 a,button{font:600 15px/1.2 Jakarta,system-ui,sans-serif;color:#fff;background:#141a17d9;border:0;border-radius:11px;min-height:44px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;flex:none}
@@ -22,6 +23,8 @@ a:hover,button:hover{background:#26322c}
 :focus-visible{outline:3px solid #f0a04b;outline-offset:2px}
 #b{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:0 max(16px,2.4vw) calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px}
 h1{margin:0;font-size:clamp(28px,4.4vw,54px);line-height:1.08;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+#b,#t,header{pointer-events:none}#b button,#b a,.r,header a,header button{pointer-events:auto}
+.d3 #x{display:none}.d3 h1{font-size:clamp(20px,2.2vw,28px)}.d3 #s::after{background:linear-gradient(#0006,#0000 14%,#0000 58%,#000c 88%)}
 #t p{margin:8px 0 0;max-width:58ch;font-size:clamp(15px,1.3vw,18px);color:#e6ebe8}
 #t #n{color:#a5e6c4;font-weight:650;font-size:15px;margin:0 0 6px!important}
 .r{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
@@ -32,16 +35,16 @@ h1{margin:0;font-size:clamp(28px,4.4vw,54px);line-height:1.08;letter-spacing:-.0
 #l button[aria-pressed=true]{background:#1d7a50}
 #g{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #d{background:#fff;color:#14201a}#d:hover{background:#dff3e8}
-.k{flex:1}
-@media(max-width:700px){#s img{height:58%;}#s::after{background:linear-gradient(#0008,#0000 16%,#0000 40%,#0e1210 58%)}#f button{width:78px;height:50px}.k{display:none}#d{flex:1 1 100%;order:3}#m,#p{flex:1}header a{padding:0 12px}#b{gap:12px}#t{min-height:176px}}
+.k{flex:1}.pd{display:none}#q[aria-pressed=true]{background:#1d7a50}
+@media(max-width:700px){#s img{height:58%;}#k{bottom:42%}.d3 #k{bottom:33%}.d3 #s::after{background:linear-gradient(#0006,#0000 14%,#0000 56%,#0e1210 67%)!important}.d3 #t{min-height:0}#s::after{background:linear-gradient(#0008,#0000 16%,#0000 40%,#0e1210 58%)}#f button{width:78px;height:50px}.k,.pj{display:none}.pd{display:inline}#d{flex:1 1 100%;order:3}#m,#p{flex:1}header a{padding:0 12px}#b{gap:12px}#t{min-height:176px}}
 @media(max-height:520px){#t p:last-child{display:none}#f{display:none}h1{font-size:24px}#s img{height:100%}#t{min-height:0}#b{gap:8px}}
 @media(prefers-reduced-motion:reduce){#s img{transition:none}}
 </style>
 </head>
 <body>
 <noscript>Tur ini membutuhkan JavaScript.</noscript>
-<div id="s"></div>
-<header><b>Tur pabrik 3D</b><a href="../../index.html">Kembali ke portofolio</a></header>
+<div id="s"><div id="k"></div></div>
+<header><b>Tur pabrik 3D</b><button id="q" type="button" aria-pressed="false">Putar 3D</button><a href="../../index.html"><span class="pj">Kembali ke portofolio</span><span class="pd">Kembali</span></a></header>
 <div id="b">
  <div id="t" aria-live="polite"><p id="n"></p><h1></h1><p id="x"></p></div>
  <div class="r" id="f" aria-label="Sudut lain"></div>
@@ -67,19 +70,34 @@ const $=i=>document.getElementById(i),U=(n,s)=>'foto/'+n+(s?'-s':'')+'.webp',mk=
 let i=0,j=0;
 const img=(n,a)=>{const m=new Image();m.alt=a;m.srcset=U(n,1)+' 720w, '+U(n)+' 1400w';m.sizes='(max-width:700px) 110vw, 100vw';m.src=U(n);return m};
 function gambar(){const [n,a]=T[i][4][j],m=img(n,a);$('s').append(m);
- const jadi=()=>{m.classList.add('on');setTimeout(()=>{while($('s').firstChild!==m&&$('s').contains(m))$('s').firstChild.remove()},550)};
+ const jadi=()=>{m.classList.add('on');setTimeout(()=>{const A=[...$('s').querySelectorAll('#s>img')];A.slice(0,Math.max(0,A.indexOf(m))).forEach(e=>e.remove())},550)};
  m.decode?m.decode().then(jadi,jadi):m.onload=jadi;
  [...$('f').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ if(L)tuju();
  $('n').textContent=(i?'Tahap '+i+' dari '+(T.length-1)+' · ':'')+a}
 function ke(k,u){i=k;j=0;const t=T[i];document.querySelector('h1').textContent=t[2];$('x').textContent=t[3];$('d').href=t[5][0];$('d').textContent=t[5][1];
  $('f').replaceChildren(...t[4].map(([n,a],q)=>{const e=new Image();e.src=U(n,1);e.alt='';const b=mk(e,()=>{j=q;gambar()});b.setAttribute('aria-label',a);b.title=a;return b}));$('f').hidden=t[4].length<2;$('f').style.visibility=t[4].length<2?'hidden':'';
  [...$('l').children].forEach((b,q)=>b.setAttribute('aria-pressed',q===i));const c=$('l').children[i];$('l').scrollTo({left:c.offsetLeft-$('l').clientWidth/2+c.offsetWidth/2,behavior:'smooth'});
  $('m').disabled=!i;$('m').style.opacity=i?1:.45;$('p').textContent=i?(i===T.length-1?'Ulang dari awal':'Berikutnya'):'Mulai tur';
  gambar();if(u!==0)history.replaceState(0,'','#'+t[0]);const nx=T[(i+1)%T.length][4][0][0];new Image().src=U(nx,innerWidth<=700)}
+ /* mode 3D: model yang sama dengan gambar, diunduh hanya saat diminta */
+const NM={manual:['manual'],crane_kait:['las'],welder:['manual'],pabrik:[],motor_studio:['halaman'],motor_urai:['rakit','tahap']};
+let L=null,muat=false;
+const tuju=()=>{const n=T[i][4][j][0],[k,s]=NM[n]||n.split('-');if(!k)return L.semua();const f=L.daftar.find(d=>d.kunci===k);f?L.ke(k,s&&f.sorot[s]?s:null):L.semua()};
+const skrip=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u;e.onload=a;e.onerror=()=>b(Error('berkas tidak terunduh'));document.head.append(e)});
+async function mode3d(){if(muat)return;if(L){L.tutup();L=null;document.body.classList.remove('d3');$('q').setAttribute('aria-pressed',false);$('q').textContent='Putar 3D';return}
+ muat=true;const q=$('q');try{q.textContent='Memuat 3D 0%';const V='../vendor/';
+ const [buf]=await Promise.all([(async()=>{const r=await fetch('pabrik.glb.gz');if(!r.ok)throw Error('model tidak terunduh');const n=+r.headers.get('content-length')||4.4e6,rd=r.body.getReader(),B=[];let z=0;for(;;){const{done,value}=await rd.read();if(done)break;B.push(value);z+=value.length;q.textContent='Memuat 3D '+Math.min(99,z/n*100|0)+'%'}const b=new Uint8Array(await new Blob(B).arrayBuffer());return b[0]===31&&b[1]===139?b:b.buffer})(),
+  skrip(V+'three-r149.bc138621.js').then(()=>skrip(V+'real3d.5c2c52f0.js')).then(()=>skrip(V+'layout3d.b6c4ae95.js')).then(()=>skrip(V+'fflate.af7a19bc.js'))]);
+ const glb=buf instanceof Uint8Array?fflate.gunzipSync(buf).buffer:buf;q.textContent='Menyiapkan 3D';document.body.classList.add('d3');await new Promise(r=>setTimeout(r,40));
+ L=await LAYOUT3D.mount($('k'),{glb,bawah:innerWidth>700?230:0,onPilih:k=>{const t=T.findIndex(t=>t[0]===k||t[4].some(f=>f[0].split('-')[0]===k));if(t<1)return true;ke(t);const g=T[t][4].findIndex(f=>f[0].split('-')[0]===k);if(g>0){j=g;gambar()}return false}});
+ tuju();q.textContent='Lihat gambar';q.setAttribute('aria-pressed',true)}
+ catch(e){L=null;document.body.classList.remove('d3');$('k').replaceChildren();q.textContent='3D gagal, coba lagi'}muat=false}
+$('q').onclick=mode3d;
 $('l').append(...T.map((t,k)=>mk(t[1],()=>ke(k))));
 $('m').onclick=()=>i&&ke(i-1);$('p').onclick=()=>ke((i+1)%T.length);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('p').click();if(e.key==='ArrowLeft')$('m').click()});
-let x0=null;$('s').addEventListener('pointerdown',e=>x0=e.clientX);$('s').addEventListener('pointerup',e=>{const d=e.clientX-(x0??e.clientX);x0=null;if(Math.abs(d)>50)$(d<0?'p':'m').click()});
+let x0=null;$('s').addEventListener('pointerdown',e=>x0=e.clientX);$('s').addEventListener('pointerup',e=>{const d=e.clientX-(x0??e.clientX);x0=null;if(Math.abs(d)>50&&!L)$(d<0?'p':'m').click()});
 const h=()=>Math.max(0,T.findIndex(t=>'#'+t[0]===location.hash));addEventListener('hashchange',()=>ke(h()));ke(h(),0);
 }
 </script>

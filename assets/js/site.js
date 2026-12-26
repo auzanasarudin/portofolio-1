@@ -271,6 +271,29 @@
     var t = $('#wkTotal'); if (t) t.innerHTML = '<b>±' + n1(tot) + '</b> ' + esc(lang === 'id' ? 'jam kerja per bulan bisa kembali di ' + W.roles.length + ' bagian (perkiraan).' : 'work hours a month can come back across ' + W.roles.length + ' sections (estimate).') + ' <button type="button" class="tlink only-overview" data-mode-btn="deep" data-anchor="waste">' + esc(lang === 'id' ? 'Lihat cara hitung & 19 pekerjaannya' : 'See the method & all 19 tasks') + AR + '</button>';
   }
 
+  /* pratinjau 3D: klip hanya diunduh saat terlihat, dan tidak diputar bila pengunjung minta hemat data atau gerak minimal */
+  var p3Io;
+  function rP3d() {
+    var P = D.p3d; if (!P || !$('#p3Grid')) return;
+    var U = 'demos/pabrik-3d/', diam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection && navigator.connection.saveData;
+    set('p3A', tx(P.a)); set('p3B', tx(P.b)); set('p3Lead', tx(P.lead));
+    $('#p3Grid').innerHTML = P.list.map(function (x, i) {
+      var im = x.v ? 'assets/klip/' + x.v + '.webp' : U + 'foto/' + x.f + '-s.webp';
+      return '<a class="p3-t' + (i ? '' : ' big') + '" href="' + U + 'index.html#' + x.ke + '"><img src="' + im + '" width="' + (i ? 720 : 960) + '" height="' + (i ? 450 : 600) + '" loading="lazy" decoding="async" alt="">' +
+        (x.v && !diam ? '<video data-src="assets/klip/' + x.v + '.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') +
+        '<span class="cap"><small>' + esc(tx(x.g)) + '</small><b>' + esc(tx(x.t)) + '</b></span></a>';
+    }).join('');
+    $('#p3Act').innerHTML = '<a class="btn pri" href="' + U + 'index.html?3d#pabrik">' + esc(tx(P.btn)) + AR + '</a><span class="note">' + esc(tx(P.size)) + '</span>';
+    if (p3Io) p3Io.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    p3Io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var v = e.target; if (!e.isIntersecting) return v.pause();
+      if (!v.src) { v.src = v.getAttribute('data-src'); v.muted = true; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true }); }
+      var p = v.play(); if (p) p.catch(function () {});
+    }); }, { threshold: .35 });
+    document.querySelectorAll('#p3Grid video').forEach(function (v) { p3Io.observe(v); });
+  }
+
   var ftG = 'all', ftAll = false;
   function rFeats() {
     var F = D.mvv && D.mvv.feats; if (!F || !$('#ftGrid')) return;
@@ -286,7 +309,7 @@
         (deep ? '<p class="ft-p"><span>' + esc(tx(F.pain)) + '</span>' + esc(tx(x.pain)) + '</p><p class="ft-p ok"><span>' + esc(tx(F.does)) + '</span>' + esc(tx(x.does)) + '</p><a class="tlink" href="' + x.demo + '">' + esc(tx(F.open)) + AR + '</a>' : '') + '</div></article>';
     }).join('') + (deep ? (rest > 0 ? '<p class="ft-more"><button type="button" class="btn" data-ftall>' + (lang === 'id' ? 'Lihat ' + rest + ' fitur lainnya' : 'See ' + rest + ' more features') + ' ↓</button></p>' : '') : '<p class="ft-more"><button type="button" class="btn" data-mode-btn="deep" data-anchor="fitur">' + esc(tx(F.more)) + AR + '</button></p>');
   }
-  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); rFeats(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
+  function renderAll() { rChrome(); rHero(); rReel(); rGallery(); rRecognition(); rBehind(); rJourney(); rLaboru(); rContact(); rSell(); rDeep(); rMvv(); rImpact(); rWaste(); rP3d(); rFeats(); fold(); reveal(); document.dispatchEvent(new CustomEvent('site:render')); }
 
   /* ---------------- lightbox ---------------- */
   function openLb(i) {

@@ -619,6 +619,23 @@
   };
   /* w×h = ukuran asli gambar, supaya tampil proporsional tanpa terpotong */
   var W = [720, 450], P = [360, 613], H = [720, 405];
+  /* Pratinjau 3D: f = nama gambar di demos/pabrik-3d/foto, v = klip di assets/klip, ke = titik di tur */
+  S.p3d = {
+    a: L('Pabrik motor listrik,', 'An electric motorcycle plant,'), b: L('dibangun dalam 3D.', 'built in 3D.'),
+    lead: L('Pabrik contoh ini fiktif. Klik gambar untuk masuk ke titik itu, lalu putar sendiri modelnya.', 'This sample plant is fictional. Click a picture to step into that spot, then rotate the model yourself.'),
+    btn: L('Putar seluruh pabrik dalam 3D', 'Rotate the whole plant in 3D'), size: L('unduh 4,6 MB', '4.6 MB download'),
+    list: [
+      { v: 'cat', ke: 'cat-ed', g: L('Painting', 'Painting'), t: L('Dari bak anti karat sampai booth cat', 'From the anti-rust tanks to the paint booth') },
+      { v: 'pabrik', ke: 'pabrik', g: L('Layout', 'Layout'), t: L('Seluruh pabrik dari udara', 'The whole plant from above') },
+      { f: 'las', ke: 'las', g: L('Pengelasan', 'Welding'), t: L('Barisan robot las', 'A row of welding robots') },
+      { f: 'rakit-tahap', ke: 'rakit-tahap', g: L('Perakitan', 'Assembly'), t: L('Rangka jadi motor di satu conveyor', 'Frame to finished bike on one conveyor') },
+      { f: 'qc-lintasan', ke: 'qc-lintasan', g: L('Pemeriksaan', 'Inspection'), t: L('Lintasan uji motor', 'The bike test track') },
+      { f: 'cat-spray', ke: 'cat-spray', g: L('Painting', 'Painting'), t: L('Semprot manual', 'Manual spray') },
+      { f: 'cat-cover', ke: 'cat-cover', g: L('Painting', 'Painting'), t: L('Booth cat untuk cover', 'Paint booth for covers') },
+      { f: 'welder', ke: 'welder', g: L('Pengelasan', 'Welding'), t: L('Welder di sambungan sulit', 'A welder on the hard joints') },
+      { f: 'motor_urai', ke: 'motor_urai', g: L('Produk', 'Product'), t: L('Motor terurai per part', 'The bike, part by part') }
+    ]
+  };
   S.gallery = [
     { f: 'p3d-tur', t: 'workflow', demo: 'demos/pabrik-3d/index.html', cap: L('Tur pabrik 3D · dari gudang sampai kirim', '3D factory tour · from warehouse to dispatch'), s: W },
     { f: 'ws-overview', t: 'sistem', demo: 'demos/work-system/index.html', cap: L('LABORU Work System · ringkasan direktur', 'LABORU Work System · director overview'), s: W },

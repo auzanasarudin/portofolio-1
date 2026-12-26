@@ -98,7 +98,9 @@ $('l').append(...T.map((t,k)=>mk(t[1],()=>ke(k))));
 $('m').onclick=()=>i&&ke(i-1);$('p').onclick=()=>ke((i+1)%T.length);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('p').click();if(e.key==='ArrowLeft')$('m').click()});
 let x0=null;$('s').addEventListener('pointerdown',e=>x0=e.clientX);$('s').addEventListener('pointerup',e=>{const d=e.clientX-(x0??e.clientX);x0=null;if(Math.abs(d)>50&&!L)$(d<0?'p':'m').click()});
-const h=()=>Math.max(0,T.findIndex(t=>'#'+t[0]===location.hash));addEventListener('hashchange',()=>ke(h()));ke(h(),0);
+/* #cat membuka tahapnya, #cat-ed langsung ke gambarnya; ?3d langsung memutar model */
+const buka=u=>{const a=location.hash.slice(1);let q=0,k=T.findIndex(t=>t[0]===a);if(k<0){k=T.findIndex(t=>(q=t[4].findIndex(f=>f[0]===a))>=0);if(k<0)k=q=0}ke(k,u);if(q>0){j=q;gambar()}};
+addEventListener('hashchange',()=>buka());buka(0);if(/[?&]3d\b/.test(location.search))mode3d();
 }
 </script>
 </body>

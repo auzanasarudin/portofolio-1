@@ -88,7 +88,7 @@ const skrip=u=>new Promise((a,b)=>{const e=document.createElement('script');e.sr
 async function mode3d(){if(muat)return;if(L){L.tutup();L=null;document.body.classList.remove('d3');$('q').setAttribute('aria-pressed',false);$('q').textContent='Putar 3D';return}
  muat=true;const q=$('q');try{q.textContent='Memuat 3D 0%';const V='../vendor/';
  const [buf]=await Promise.all([(async()=>{const r=await fetch('pabrik.glb.gz');if(!r.ok)throw Error('model tidak terunduh');const n=+r.headers.get('content-length')||4.6e6,rd=r.body.getReader(),B=[];let z=0;for(;;){const{done,value}=await rd.read();if(done)break;B.push(value);z+=value.length;q.textContent='Memuat 3D '+Math.min(99,z/n*100|0)+'%'}const b=new Uint8Array(await new Blob(B).arrayBuffer());return b[0]===31&&b[1]===139?b:b.buffer})(),
-  skrip(V+'three-r149.bc138621.js').then(()=>skrip(V+'real3d.5c2c52f0.js')).then(()=>skrip(V+'layout3d.b6c4ae95.js')).then(()=>skrip(V+'fflate.af7a19bc.js'))]);
+  skrip(V+'three-r149.bc138621.js').then(()=>skrip(V+'real3d.5c2c52f0.js')).then(()=>skrip(V+'layout3d.2e29d2a3.js')).then(()=>skrip(V+'fflate.af7a19bc.js'))]);
  const glb=buf instanceof Uint8Array?fflate.gunzipSync(buf).buffer:buf;q.textContent='Menyiapkan 3D';document.body.classList.add('d3');await new Promise(r=>setTimeout(r,40));
  L=await LAYOUT3D.mount($('k'),{glb,bawah:innerWidth>700?230:0,onPilih:k=>{const t=T.findIndex(t=>t[0]===k||t[4].some(f=>f[0].split('-')[0]===k));if(t<1)return true;ke(t);const g=T[t][4].findIndex(f=>f[0].split('-')[0]===k);if(g>0){j=g;gambar()}return false}});
  tuju();q.textContent='Lihat gambar';q.setAttribute('aria-pressed',true)}
